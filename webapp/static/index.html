@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumont Karaoke Maker</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="row" style="gap:18px">
+    <a class="brand" href="#/">Dumont <span>Karaoke Maker</span></a>
+    <nav class="nav"><a href="#/" data-nav="/" id="n_tracks"></a><a href="#/new" data-nav="/new" class="newbtn" id="n_new"></a></nav>
+  </div>
+  <div class="row">
+    <div class="queue" id="queue"></div>
+    <a href="#/settings" id="setl" class="muted"></a>
+    <label class="row muted" id="uil"><select id="uilang"><option value="ru">RU</option><option value="en">EN</option></select></label>
+  </div>
+</header>
+<main id="view"></main>
+<div id="pop" class="pop" hidden></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="design.js"></script>
+</body>
+</html>

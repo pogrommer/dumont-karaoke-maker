@@ -1,0 +1,5 @@
+# Reuse the CUDA-enabled PyTorch from the main karaoke environment.
+torch
+torchaudio
+torchvision
+triton

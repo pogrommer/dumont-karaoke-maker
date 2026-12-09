@@ -1,0 +1,999 @@
+"""
+Video Worker Orchestrator.
+
+Coordinates the video generation pipeline stages in a unified way,
+regardless of whether encoding happens locally or on GCE.
+
+This resolves the code path divergence where GCE encoding bypassed
+features like YouTube upload, Discord notifications, and CDG/TXT packaging.
+
+Pipeline stages:
+1. Setup - Download files, prepare directories
+2. Packaging - CDG/TXT generation (if enabled)
+3. Encoding - GCE or Local via EncodingBackend interface
+4. Organization - Brand code, folder structure
+5. Distribution - YouTube, Dropbox, Google Drive uploads
+6. Notification - Discord notifications
+"""
+
+import logging
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Optional, Dict, Any, List
+from pathlib import Path
+
+from backend.models.job import JobStatus
+from backend.services.job_manager import JobManager
+from backend.services.storage_service import StorageService
+from backend.services.tracing import job_span, add_span_event
+from karaoke_gen.utils import sanitize_filename
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class OrchestratorConfig:
+    """Configuration for the video worker orchestrator."""
+    job_id: str
+    artist: str
+    title: str
+
+    # Input file paths (in temp_dir)
+    title_video_path: str
+    karaoke_video_path: str
+    instrumental_audio_path: str
+    end_video_path: Optional[str] = None
+    lrc_file_path: Optional[str] = None
+    title_jpg_path: Optional[str] = None
+
+    # Output directory
+    output_dir: str = ""
+
+    # Feature flags
+    enable_cdg: bool = False
+    enable_txt: bool = False
+    enable_youtube_upload: bool = False
+
+    # Service configurations
+    brand_prefix: Optional[str] = None
+    discord_webhook_url: Optional[str] = None
+    youtube_credentials: Optional[Dict[str, Any]] = None
+    youtube_description_template: Optional[str] = None
+    cdg_styles: Optional[Dict[str, Any]] = None
+
+    # Dropbox/GDrive configuration
+    dropbox_path: Optional[str] = None
+    gdrive_folder_id: Optional[str] = None
+
+    # Keep existing brand code (for re-processing)
+    keep_brand_code: Optional[str] = None
+
+    # Instrumental selection (clean, with_backing, or custom)
+    instrumental_selection: str = "clean"
+
+    # Audio synchronization - pad instrumental to match countdown-padded vocals
+    countdown_padding_seconds: Optional[float] = None
+
+    # CDG sync fix: track if LRC already has countdown timestamps
+    # When True, CDG generation will strip the countdown segment and adjust timestamps
+    lrc_has_countdown_padding: bool = False
+
+    # Multi-singer / duet rendering for CDG. When True + duet_corrections_json_path
+    # resolves to a readable JSON, CDG generation uses the segment-based path
+    # (with per-line N|singer tags and the 3-singer palette) instead of the
+    # solo LRC-based path. Segments live in corrections_updated.json; timings
+    # are shifted back by countdown_padding_seconds to align with the unpadded
+    # CDG instrumental.
+    is_duet: bool = False
+    duet_corrections_json_path: Optional[str] = None
+
+    # Encoding backend preference
+    encoding_backend: str = "auto"  # "auto", "local", "gce"
+
+    # Additional options
+    dry_run: bool = False
+    non_interactive: bool = True
+
+
+@dataclass
+class OrchestratorResult:
+    """Result from the video worker orchestrator."""
+    success: bool
+    error_message: Optional[str] = None
+
+    # Generated files
+    final_video: Optional[str] = None  # Lossless 4K MP4
+    final_video_mkv: Optional[str] = None  # Lossless 4K MKV
+    final_video_lossy: Optional[str] = None  # Lossy 4K MP4
+    final_video_720p: Optional[str] = None  # Lossy 720p MP4
+    final_with_vocals_mp4: Optional[str] = None  # With Vocals MP4 (encoded from raw MKV)
+    final_karaoke_cdg_zip: Optional[str] = None
+    final_karaoke_txt_zip: Optional[str] = None
+
+    # Organization
+    brand_code: Optional[str] = None
+
+    # Distribution results
+    youtube_url: Optional[str] = None
+    youtube_upload_queued: bool = False  # True if upload was deferred due to quota
+    dropbox_link: Optional[str] = None
+    gdrive_files: Optional[Dict[str, str]] = field(default_factory=dict)
+
+    # Distribution warnings (non-fatal upload failures)
+    distribution_warnings: List[str] = field(default_factory=list)
+
+    # Timing
+    encoding_time_seconds: Optional[float] = None
+    total_time_seconds: Optional[float] = None
+
+
+class VideoWorkerOrchestrator:
+    """
+    Orchestrates the video generation pipeline.
+
+    This class coordinates all stages of video generation in a unified way,
+    ensuring that features like YouTube upload and Discord notifications
+    work regardless of whether GCE or local encoding is used.
+    """
+
+    def __init__(
+        self,
+        config: OrchestratorConfig,
+        job_manager: Optional[JobManager] = None,
+        storage: Optional[StorageService] = None,
+        job_logger: Optional[logging.Logger] = None,
+    ):
+        """
+        Initialize the orchestrator.
+
+        Args:
+            config: Orchestrator configuration
+            job_manager: Job manager for state updates (optional)
+            storage: Storage service for file downloads (optional)
+            job_logger: Job-specific logger (optional)
+        """
+        self.config = config
+        self.job_manager = job_manager
+        self.storage = storage
+        self.job_log = job_logger or logging.getLogger(__name__)
+
+        # Services (lazy-loaded)
+        self._encoding_backend = None
+        self._packaging_service = None
+        self._youtube_service = None
+        self._discord_service = None
+
+        # State
+        self.result = OrchestratorResult(success=False)
+
+    def _get_encoding_backend(self):
+        """Lazy-load the encoding backend."""
+        if self._encoding_backend is None:
+            from backend.services.encoding_interface import get_encoding_backend
+            self._encoding_backend = get_encoding_backend(
+                backend_type=self.config.encoding_backend,
+                dry_run=self.config.dry_run,
+                logger=self.job_log,
+            )
+        return self._encoding_backend
+
+    def _get_packaging_service(self):
+        """Lazy-load the packaging service."""
+        if self._packaging_service is None:
+            from backend.services.packaging_service import PackagingService
+            self._packaging_service = PackagingService(
+                cdg_styles=self.config.cdg_styles,
+                dry_run=self.config.dry_run,
+                non_interactive=self.config.non_interactive,
+                logger=self.job_log,
+            )
+        return self._packaging_service
+
+    def _get_youtube_service(self):
+        """Lazy-load the YouTube upload service."""
+        if self._youtube_service is None:
+            from backend.services.youtube_upload_service import YouTubeUploadService
+            self._youtube_service = YouTubeUploadService(
+                credentials=self.config.youtube_credentials,
+                non_interactive=self.config.non_interactive,
+                server_side_mode=True,
+                dry_run=self.config.dry_run,
+                logger=self.job_log,
+            )
+        return self._youtube_service
+
+    def _get_discord_service(self):
+        """Lazy-load the Discord notification service."""
+        if self._discord_service is None:
+            from backend.services.discord_service import DiscordNotificationService
+            self._discord_service = DiscordNotificationService(
+                webhook_url=self.config.discord_webhook_url,
+                dry_run=self.config.dry_run,
+                logger=self.job_log,
+            )
+        return self._discord_service
+
+    def _update_progress(self, status: JobStatus, progress: int, message: str):
+        """Update job progress if job_manager is available."""
+        if self.job_manager:
+            self.job_manager.transition_to_state(
+                job_id=self.config.job_id,
+                new_status=status,
+                progress=progress,
+                message=message
+            )
+
+    async def run(self) -> OrchestratorResult:
+        """
+        Run the full video generation pipeline.
+
+        Returns:
+            OrchestratorResult with generated files and metadata
+        """
+        start_time = time.time()
+
+        try:
+            with job_span("orchestrator", self.config.job_id) as span:
+                self.job_log.info(f"Starting orchestrated video generation for {self.config.artist} - {self.config.title}")
+
+                # Stage 1: Packaging (CDG/TXT) - runs BEFORE encoding
+                # This depends on LRC file, not on encoded videos
+                if self.config.enable_cdg or self.config.enable_txt:
+                    await self._run_packaging()
+
+                # Validate required packaging outputs before expensive encoding
+                # If LRC has no lyrics content (e.g. input audio had no vocals),
+                # skip CDG/TXT gracefully instead of failing the entire job
+                lrc_has_content = self._lrc_has_lyrics_content()
+                if self.config.enable_cdg and not self.result.final_karaoke_cdg_zip:
+                    if lrc_has_content:
+                        raise RuntimeError(
+                            "CDG generation was enabled but failed. "
+                            "Check worker logs for CDG-related errors."
+                        )
+                    else:
+                        self.job_log.warning(
+                            "CDG generation skipped: LRC file has no lyrics content. "
+                            "Video will be generated without CDG package."
+                        )
+                if self.config.enable_txt and not self.result.final_karaoke_txt_zip:
+                    if lrc_has_content:
+                        raise RuntimeError(
+                            "TXT generation was enabled but failed. "
+                            "Check worker logs for TXT-related errors."
+                        )
+                    else:
+                        self.job_log.warning(
+                            "TXT generation skipped: LRC file has no lyrics content. "
+                            "Video will be generated without TXT package."
+                        )
+
+                # Stage 2: Encoding
+                await self._run_encoding()
+
+                # Stage 3: Organization (brand code)
+                await self._run_organization()
+
+                # Stage 4: Distribution (YouTube, Dropbox, GDrive)
+                await self._run_distribution()
+
+                # Stage 5: Notifications (Discord)
+                await self._run_notifications()
+
+                # Stage 6: Post-distribution GDrive validation
+                # Only for jobs that uploaded to the public share (non-private)
+                if self.config.gdrive_folder_id:
+                    await self._trigger_gdrive_validation()
+
+                self.result.success = True
+                self.result.total_time_seconds = time.time() - start_time
+
+                self.job_log.info(f"Orchestrated video generation complete in {self.result.total_time_seconds:.1f}s")
+
+        except Exception as e:
+            self.result.success = False
+            self.result.error_message = str(e)
+            self.result.total_time_seconds = time.time() - start_time
+            self.job_log.error(f"Orchestrated video generation failed: {e}")
+            logger.error(f"[job:{self.config.job_id}] Orchestration failed: {e}")
+
+        return self.result
+
+    def _lrc_has_lyrics_content(self) -> bool:
+        """Check if the LRC file has actual lyrics content (timestamp lines), not just metadata."""
+        if not self.config.lrc_file_path or not os.path.isfile(self.config.lrc_file_path):
+            return False
+        try:
+            with open(self.config.lrc_file_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            # Match LRC timestamp lines: [MM:SS.xx] or [MM:SS.xxx] or [M:SS.xx]
+            return bool(re.search(r"\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]", content))
+        except Exception:
+            return False
+
+    async def _run_packaging(self):
+        """Run the packaging stage (CDG/TXT generation)."""
+        self.job_log.info("Starting packaging stage (CDG/TXT)")
+
+        if not self.config.lrc_file_path or not os.path.isfile(self.config.lrc_file_path):
+            if self.config.enable_cdg or self.config.enable_txt:
+                raise RuntimeError(
+                    f"CDG/TXT generation enabled but LRC file not available: {self.config.lrc_file_path}"
+                )
+            self.job_log.warning("No LRC file available, skipping CDG/TXT packaging")
+            return
+
+        safe_artist = sanitize_filename(self.config.artist) if self.config.artist else "Unknown"
+        safe_title = sanitize_filename(self.config.title) if self.config.title else "Unknown"
+        base_name = f"{safe_artist} - {safe_title}"
+        packaging_service = self._get_packaging_service()
+
+        # Track the actual MP3 path from CDG generation for use by TXT
+        cdg_mp3_path = None
+
+        # Generate CDG package
+        if self.config.enable_cdg:
+            if self.config.lrc_has_countdown_padding:
+                self.job_log.info(
+                    f"Generating CDG package (compensating for {self.config.countdown_padding_seconds}s countdown in LRC)"
+                )
+            else:
+                self.job_log.info("Generating CDG package")
+            try:
+                cdg_zip_path = os.path.join(
+                    self.config.output_dir,
+                    f"{base_name} (Final Karaoke CDG).zip"
+                )
+                mp3_path = os.path.join(
+                    self.config.output_dir,
+                    f"{base_name} (Karaoke).mp3"
+                )
+                cdg_path = os.path.join(
+                    self.config.output_dir,
+                    f"{base_name} (Karaoke).cdg"
+                )
+
+                # Pass sanitized artist/title to ensure filenames inside the ZIP
+                # match what we expect (the CDG generator has its own sanitization
+                # that may differ, e.g. not stripping trailing periods)
+                zip_file, mp3_file, cdg_file = packaging_service.create_cdg_package(
+                    lrc_file=self.config.lrc_file_path,
+                    audio_file=self.config.instrumental_audio_path,
+                    output_zip_path=cdg_zip_path,
+                    artist=safe_artist,
+                    title=safe_title,
+                    output_mp3_path=mp3_path,
+                    output_cdg_path=cdg_path,
+                    lrc_has_countdown_padding=self.config.lrc_has_countdown_padding,
+                    countdown_padding_seconds=self.config.countdown_padding_seconds or 3.0,
+                    is_duet=self.config.is_duet,
+                    duet_corrections_json_path=self.config.duet_corrections_json_path,
+                )
+
+                self.result.final_karaoke_cdg_zip = zip_file
+                cdg_mp3_path = mp3_file
+                self.job_log.info(f"CDG package created: {zip_file}")
+
+            except Exception as e:
+                self.job_log.error(f"CDG generation failed: {e}")
+                # Don't fail the pipeline, CDG is optional
+
+        # Generate TXT package
+        if self.config.enable_txt:
+            self.job_log.info("Generating TXT package")
+            try:
+                # TXT package needs MP3 file from CDG generation.
+                # Prefer the actual path returned by CDG, fall back to constructed path.
+                mp3_path = cdg_mp3_path or os.path.join(
+                    self.config.output_dir,
+                    f"{base_name} (Karaoke).mp3"
+                )
+
+                if not os.path.isfile(mp3_path):
+                    self.job_log.info("MP3 not found, CDG must be enabled first for TXT")
+                    return
+
+                txt_zip_path = os.path.join(
+                    self.config.output_dir,
+                    f"{base_name} (Final Karaoke TXT).zip"
+                )
+
+                zip_file, txt_file = packaging_service.create_txt_package(
+                    lrc_file=self.config.lrc_file_path,
+                    mp3_file=mp3_path,
+                    output_zip_path=txt_zip_path,
+                )
+
+                self.result.final_karaoke_txt_zip = zip_file
+                self.job_log.info(f"TXT package created: {zip_file}")
+
+            except Exception as e:
+                self.job_log.error(f"TXT generation failed: {e}")
+                # Don't fail the pipeline, TXT is optional
+
+    async def _run_encoding(self):
+        """Run the encoding stage."""
+        self.job_log.info("Starting encoding stage")
+        self._update_progress(JobStatus.ENCODING, 75, "Encoding videos")
+
+        encoding_backend = self._get_encoding_backend()
+        self.job_log.info(f"Using encoding backend: {encoding_backend.name}")
+
+        # Build encoding input
+        from backend.services.encoding_interface import EncodingInput
+        from backend.config import settings
+
+        # For GCE encoding, we need to provide GCS paths
+        gcs_bucket = settings.gcs_bucket_name
+        input_gcs_path = f"gs://{gcs_bucket}/jobs/{self.config.job_id}/"
+        output_gcs_path = f"gs://{gcs_bucket}/jobs/{self.config.job_id}/finals/"
+
+        encoding_input = EncodingInput(
+            title_video_path=self.config.title_video_path,
+            karaoke_video_path=self.config.karaoke_video_path,
+            instrumental_audio_path=self.config.instrumental_audio_path,
+            end_video_path=self.config.end_video_path,
+            artist=self.config.artist,
+            title=self.config.title,
+            brand_code=self.config.keep_brand_code,
+            output_dir=self.config.output_dir,
+            instrumental_selection=self.config.instrumental_selection,
+            options={
+                "job_id": self.config.job_id,
+                "input_gcs_path": input_gcs_path,
+                "output_gcs_path": output_gcs_path,
+                "countdown_padding_seconds": self.config.countdown_padding_seconds,
+            },
+        )
+
+        # Log countdown info for debugging
+        if self.config.countdown_padding_seconds:
+            self.job_log.info(f"Countdown padding: {self.config.countdown_padding_seconds}s - instrumental will be padded")
+
+        # Run encoding
+        with job_span("encoding", self.config.job_id) as span:
+            add_span_event("encoding_started", {"backend": encoding_backend.name})
+
+            output = await encoding_backend.encode(encoding_input)
+
+            add_span_event("encoding_completed", {
+                "success": output.success,
+                "duration": output.encoding_time_seconds or 0
+            })
+
+        if not output.success:
+            raise Exception(f"Encoding failed: {output.error_message}")
+
+        # Store results - for GCE backend, these are GCS blob paths that need to be downloaded
+        self.result.final_video = output.lossless_4k_mp4_path
+        self.result.final_video_mkv = output.lossless_mkv_path
+        self.result.final_video_lossy = output.lossy_4k_mp4_path
+        self.result.final_video_720p = output.lossy_720p_mp4_path
+        self.result.final_with_vocals_mp4 = output.with_vocals_mp4_path
+        self.result.encoding_time_seconds = output.encoding_time_seconds
+
+        # For GCE encoding, download the encoded files from GCS to local directory
+        # This is required for YouTube upload and other local file operations
+        if encoding_backend.name == "gce" and self.storage:
+            try:
+                await self._download_gce_encoded_files(output)
+            except RuntimeError as e:
+                if "stale" in str(e).lower():
+                    # GCE worker returned cached result but files were deleted from GCS.
+                    # Re-encode with a suffixed job ID so GCE treats it as a new job.
+                    import uuid
+                    retry_suffix = uuid.uuid4().hex[:8]
+                    retry_job_id = f"{self.config.job_id}_retry_{retry_suffix}"
+                    self.job_log.warning(
+                        f"Stale GCE cache detected, re-encoding as {retry_job_id}: {e}"
+                    )
+
+                    # Update the encoding input with the retry job ID
+                    encoding_input.options["job_id"] = retry_job_id
+
+                    output = await encoding_backend.encode(encoding_input)
+                    if not output.success:
+                        raise Exception(f"Encoding failed on retry: {output.error_message}")
+
+                    self.result.final_video = output.lossless_4k_mp4_path
+                    self.result.final_video_mkv = output.lossless_mkv_path
+                    self.result.final_video_lossy = output.lossy_4k_mp4_path
+                    self.result.final_video_720p = output.lossy_720p_mp4_path
+                    self.result.final_with_vocals_mp4 = output.with_vocals_mp4_path
+                    self.result.encoding_time_seconds = output.encoding_time_seconds
+
+                    await self._download_gce_encoded_files(output)
+                else:
+                    raise
+
+        self.job_log.info(f"Encoding complete ({encoding_backend.name}) in {output.encoding_time_seconds:.1f}s")
+
+    async def _download_gce_encoded_files(self, output):
+        """
+        Download GCE-encoded files from GCS to the local output directory.
+
+        GCE encoding stores files in GCS and returns blob paths like:
+        'jobs/{job_id}/finals/Artist - Title (Final Karaoke Lossless 4k).mp4'
+
+        This method downloads those files locally so that subsequent stages
+        (YouTube upload, etc.) can access them as local files.
+
+        Args:
+            output: EncodingOutput from the GCE backend with GCS blob paths
+        """
+        self.job_log.info("Downloading GCE-encoded files from GCS")
+
+        # Map of result attributes to download
+        file_mappings = [
+            ('lossless_4k_mp4_path', 'final_video'),
+            ('lossless_mkv_path', 'final_video_mkv'),
+            ('lossy_4k_mp4_path', 'final_video_lossy'),
+            ('lossy_720p_mp4_path', 'final_video_720p'),
+            ('with_vocals_mp4_path', 'final_with_vocals_mp4'),
+        ]
+
+        downloaded_count = 0
+        for output_attr, result_attr in file_mappings:
+            gcs_path = getattr(output, output_attr, None)
+            if not gcs_path:
+                continue
+
+            # Extract filename from GCS path
+            filename = os.path.basename(gcs_path)
+            local_path = os.path.join(self.config.output_dir, filename)
+
+            try:
+                self.job_log.info(f"Downloading {filename} from GCS")
+                self.storage.download_file(gcs_path, local_path)
+
+                # Update the result to point to local file
+                setattr(self.result, result_attr, local_path)
+                downloaded_count += 1
+                self.job_log.info(f"Downloaded {filename} to {local_path}")
+
+            except Exception as e:
+                self.job_log.error(f"Failed to download {filename}: {e}")
+                # Clear the result attribute so downstream doesn't try to use invalid GCS path
+                setattr(self.result, result_attr, None)
+                # Don't fail - some formats might not be generated
+
+        self.job_log.info(f"Downloaded {downloaded_count} encoded files from GCS")
+
+        # If zero files were downloaded, the GCE cache was stale (files deleted from GCS
+        # but GCE worker still reports job as "complete"). This happens when admin deletes
+        # outputs then re-runs the video worker. Raise to trigger re-encoding.
+        if downloaded_count == 0:
+            raise RuntimeError(
+                "GCE encoding returned cached result but all output files are missing from GCS. "
+                "The GCE worker's job cache is stale — clearing it and retrying."
+            )
+
+    async def _run_organization(self):
+        """Run the organization stage (brand code generation)."""
+        self.job_log.info("Starting organization stage")
+
+        # Use existing brand code if provided
+        if self.config.keep_brand_code:
+            self.result.brand_code = self.config.keep_brand_code
+            self.job_log.info(f"Using preserved brand code: {self.result.brand_code}")
+            return
+
+        # Generate brand code from Dropbox if configured
+        if self.config.dropbox_path and self.config.brand_prefix:
+            try:
+                from backend.services.brand_code_service import get_brand_code_service
+
+                brand_code_service = get_brand_code_service()
+                brand_code = brand_code_service.allocate_brand_code(
+                    self.config.brand_prefix,
+                    self.config.dropbox_path
+                )
+                self.result.brand_code = brand_code
+                self.job_log.info(f"Generated brand code: {brand_code}")
+
+            except Exception as e:
+                self.job_log.error(f"Brand code generation failed: {e}")
+                # Don't fail - brand code is optional
+
+    async def _run_distribution(self):
+        """Run the distribution stage (YouTube, Dropbox, GDrive uploads)."""
+        self.job_log.info("Starting distribution stage")
+        self._update_progress(JobStatus.PACKAGING, 90, "Uploading files")
+
+        # YouTube upload
+        if self.config.enable_youtube_upload and self.config.youtube_credentials:
+            await self._upload_to_youtube()
+
+        # Dropbox upload
+        if self.config.dropbox_path and self.config.brand_prefix:
+            await self._upload_to_dropbox()
+
+        # Google Drive upload
+        if self.config.gdrive_folder_id:
+            await self._upload_to_gdrive()
+
+        # Clear outputs_deleted_at if set (job was re-processed after output deletion)
+        # Only clear if we actually uploaded something
+        uploads_happened = (
+            self.result.youtube_url or
+            self.result.dropbox_link or
+            self.result.gdrive_files
+        )
+        if uploads_happened and self.job_manager:
+            job = self.job_manager.get_job(self.config.job_id)
+            if job and job.outputs_deleted_at:
+                self.job_manager.update_job(self.config.job_id, {
+                    "outputs_deleted_at": None,
+                    "outputs_deleted_by": None,
+                })
+                self.job_log.info("Cleared outputs_deleted_at flag (job was re-processed)")
+
+    async def _upload_to_youtube(self):
+        """Upload video to YouTube."""
+        self.job_log.info("Uploading to YouTube")
+
+        # Get user_email from job
+        user_email = "unknown"
+        if self.job_manager:
+            job = self.job_manager.get_job(self.config.job_id)
+            if job and job.user_email:
+                user_email = job.user_email
+
+        # Check YouTube quota availability (unit-based tracking)
+        try:
+            from backend.services.youtube_quota_service import get_youtube_quota_service
+            quota_service = get_youtube_quota_service()
+            allowed, remaining, message = quota_service.check_quota_available()
+            if not allowed:
+                self.job_log.warning(f"YouTube quota insufficient, queueing upload: {message}")
+                self._queue_youtube_upload(user_email, reason="quota_exceeded")
+                return
+        except Exception as e:
+            self.job_log.warning(f"Quota check failed, proceeding with upload: {e}")
+
+        # Find the best video file to upload (prefer MKV for FLAC audio, then lossless MP4)
+        video_to_upload = None
+        if self.result.final_video_mkv and os.path.isfile(self.result.final_video_mkv):
+            video_to_upload = self.result.final_video_mkv
+        elif self.result.final_video and os.path.isfile(self.result.final_video):
+            video_to_upload = self.result.final_video
+        elif self.result.final_video_lossy and os.path.isfile(self.result.final_video_lossy):
+            video_to_upload = self.result.final_video_lossy
+
+        if not video_to_upload:
+            warning = "YouTube upload skipped: no video file available on disk"
+            self.job_log.warning(warning)
+            self.result.distribution_warnings.append(warning)
+            return
+
+        try:
+            youtube_service = self._get_youtube_service()
+
+            # Build video title
+            title = f"{self.config.artist} - {self.config.title} (Karaoke)"
+
+            # Build description
+            description = self.config.youtube_description_template or ""
+            if self.result.brand_code:
+                description = f"{description}\n\nBrand Code: {self.result.brand_code}".strip()
+
+            # Upload
+            video_id, video_url = youtube_service.upload_video(
+                video_path=video_to_upload,
+                title=title,
+                description=description,
+                thumbnail_path=self.config.title_jpg_path,
+                tags=["karaoke", self.config.artist, self.config.title],
+                replace_existing=True,  # Server-side always replaces
+            )
+
+            if video_url:
+                self.result.youtube_url = video_url
+                self.job_log.info(f"Uploaded to YouTube: {video_url} (video_id={video_id})")
+
+                # Record upload in pending buffer (bridges ~7min GCP monitoring delay)
+                try:
+                    quota_service = get_youtube_quota_service()
+                    quota_service.record_upload(self.config.job_id)
+                except Exception as e:
+                    self.job_log.warning(f"Failed to record YouTube quota usage: {e}")
+
+            else:
+                self.job_log.warning("YouTube upload did not return a URL")
+
+        except Exception as e:
+            error_str = str(e)
+            # Check for YouTube quota exceeded error (HTTP 403 with quotaExceeded reason)
+            if "quotaExceeded" in error_str or (
+                hasattr(e, 'resp') and hasattr(e.resp, 'status') and e.resp.status == 403
+            ):
+                self.job_log.warning(f"YouTube quota exceeded during upload, queueing: {e}")
+                self._queue_youtube_upload(user_email, reason="quota_exceeded_api")
+                return
+
+            self.job_log.error(f"YouTube upload failed: {e}")
+            self.result.distribution_warnings.append(f"YouTube upload failed: {e}")
+            # Don't fail the pipeline - YouTube is optional
+
+    def _queue_youtube_upload(self, user_email: str, reason: str = "quota_exceeded"):
+        """Queue a YouTube upload for later processing when quota is insufficient."""
+        try:
+            from backend.services.youtube_upload_queue_service import get_youtube_upload_queue_service
+            queue_service = get_youtube_upload_queue_service()
+            queue_service.queue_upload(
+                job_id=self.config.job_id,
+                user_email=user_email,
+                artist=self.config.artist,
+                title=self.config.title,
+                brand_code=self.result.brand_code,
+                reason=reason,
+            )
+            self.result.youtube_upload_queued = True
+            self.job_log.info(f"YouTube upload queued for later processing (reason: {reason})")
+        except Exception as e:
+            self.job_log.error(f"Failed to queue YouTube upload: {e}")
+            self.result.distribution_warnings.append(
+                f"YouTube upload skipped (quota exceeded) and failed to queue: {e}"
+            )
+
+    async def _upload_to_dropbox(self):
+        """Upload files to Dropbox."""
+        self.job_log.info("Uploading to Dropbox")
+
+        try:
+            from backend.services.dropbox_service import get_dropbox_service
+
+            dropbox = get_dropbox_service()
+            if not dropbox.is_configured:
+                self.job_log.warning("Dropbox not configured, skipping upload")
+                return
+
+            # Sanitize artist/title to handle Unicode characters (curly quotes, em dashes, etc.)
+            safe_artist = sanitize_filename(self.config.artist) if self.config.artist else "Unknown"
+            safe_title = sanitize_filename(self.config.title) if self.config.title else "Unknown"
+            base_name = f"{safe_artist} - {safe_title}"
+            folder_name = f"{self.result.brand_code or 'TRACK-0000'} - {base_name}"
+            remote_folder = f"{self.config.dropbox_path}/{folder_name}"
+
+            # Upload entire output directory
+            dropbox.upload_folder(self.config.output_dir, remote_folder)
+
+            # Create sharing link
+            try:
+                sharing_link = dropbox.create_shared_link(remote_folder)
+                self.result.dropbox_link = sharing_link
+                self.job_log.info(f"Dropbox sharing link: {sharing_link}")
+            except Exception as e:
+                self.job_log.warning(f"Failed to create Dropbox sharing link: {e}")
+
+            self.job_log.info(f"Dropbox upload complete: {remote_folder}")
+
+        except Exception as e:
+            self.job_log.error(f"Dropbox upload failed: {e}")
+            self.result.distribution_warnings.append(f"Dropbox upload failed: {e}")
+            # Don't fail the pipeline - Dropbox is optional
+
+    async def _upload_to_gdrive(self):
+        """Upload files to Google Drive."""
+        self.job_log.info("Uploading to Google Drive")
+
+        try:
+            from backend.services.gdrive_service import get_gdrive_service
+
+            gdrive = get_gdrive_service()
+            if not gdrive.is_configured:
+                self.job_log.warning("Google Drive not configured, skipping upload")
+                return
+
+            base_name = f"{self.config.artist} - {self.config.title}"
+            brand_code = self.result.brand_code or f"{self.config.brand_prefix or 'TRACK'}-0000"
+
+            # Map result files to expected keys
+            output_files = {
+                'final_karaoke_lossy_mp4': self.result.final_video_lossy,
+                'final_karaoke_lossy_720p_mp4': self.result.final_video_720p,
+                'final_karaoke_cdg_zip': self.result.final_karaoke_cdg_zip,
+            }
+
+            uploaded = gdrive.upload_to_public_share(
+                root_folder_id=self.config.gdrive_folder_id,
+                brand_code=brand_code,
+                base_name=base_name,
+                output_files=output_files,
+            )
+
+            self.result.gdrive_files = uploaded
+            self.job_log.info(f"Google Drive upload complete: {len(uploaded)} files (ids={uploaded})")
+
+        except Exception as e:
+            self.job_log.error(f"Google Drive upload failed: {e}")
+            self.result.distribution_warnings.append(f"Google Drive upload failed: {e}")
+            # Don't fail the pipeline - GDrive is optional
+
+    async def _run_notifications(self):
+        """Run the notifications stage (Discord)."""
+        self.job_log.info("Starting notifications stage")
+
+        if not self.config.discord_webhook_url:
+            self.job_log.debug("No Discord webhook configured, skipping notification")
+            return
+
+        if not self.result.youtube_url:
+            self.job_log.info("No YouTube URL available, skipping Discord notification")
+            return
+
+        try:
+            discord_service = self._get_discord_service()
+            discord_service.post_video_notification(self.result.youtube_url)
+            self.job_log.info("Discord notification sent")
+        except Exception as e:
+            self.job_log.error(f"Discord notification failed: {e}")
+            # Don't fail the pipeline - notifications are optional
+
+    async def _trigger_gdrive_validation(self):
+        """Schedule delayed GDrive validation after uploading to the public share.
+
+        Uses Cloud Tasks to delay the validation by 5 minutes, giving E2E tests
+        time to verify output and clean up (delete test files) before the validator
+        checks for sequence gaps. Falls back to immediate trigger if scheduling fails.
+        """
+        try:
+            from backend.services.worker_service import get_worker_service
+            worker_service = get_worker_service()
+            success = await worker_service.schedule_gdrive_validation()
+            if success:
+                self.job_log.info("Scheduled delayed GDrive validation (5 min)")
+            else:
+                # Fallback: trigger immediately if scheduling failed
+                self.job_log.warning("Cloud Tasks scheduling failed, triggering validation immediately")
+                from backend.services.gdrive_validator_client import trigger_gdrive_validation
+                trigger_gdrive_validation()
+        except Exception as e:
+            self.job_log.warning(f"GDrive validation trigger failed (non-fatal): {e}")
+            # Never fail the pipeline for validation
+
+
+def _screen_ext(job, screen_type: str) -> str:
+    """Get the file extension for a screen (title/end) based on what's in GCS.
+
+    New jobs have only PNG (MOV is generated by GCE encoding worker).
+    Legacy jobs may still have MOV uploaded by the old screens_worker.
+    """
+    screens = job.file_urls.get('screens', {})
+    # Check for MOV first (legacy), then fall back to PNG (new)
+    url = screens.get(screen_type) or screens.get(f'{screen_type}_png')
+    if url:
+        ext = os.path.splitext(url)[1]
+        if ext:
+            return ext
+    return '.png'
+
+
+def create_orchestrator_config_from_job(
+    job,
+    temp_dir: str,
+    youtube_credentials: Optional[Dict[str, Any]] = None,
+    cdg_styles: Optional[Dict[str, Any]] = None,
+) -> OrchestratorConfig:
+    """
+    Create an OrchestratorConfig from a job object.
+
+    This is a helper function to bridge the existing job structure
+    with the new orchestrator configuration.
+
+    Args:
+        job: Job object from Firestore
+        temp_dir: Temporary directory with downloaded files
+        youtube_credentials: Pre-loaded YouTube credentials
+        cdg_styles: CDG style configuration
+
+    Returns:
+        OrchestratorConfig for the orchestrator
+    """
+    # Sanitize artist/title to handle Unicode characters (curly quotes, em dashes, etc.)
+    safe_artist = sanitize_filename(job.artist) if job.artist else "Unknown"
+    safe_title = sanitize_filename(job.title) if job.title else "Unknown"
+    base_name = f"{safe_artist} - {safe_title}"
+
+    # Determine instrumental file path
+    instrumental_selection = job.state_data.get('instrumental_selection', 'clean')
+    existing_instrumental = getattr(job, 'existing_instrumental_gcs_path', None)
+
+    # Get countdown padding info from lyrics metadata
+    # This ensures instrumental is padded to match vocals if countdown was added
+    # Also tracks if LRC has countdown padding so CDG can compensate
+    lyrics_metadata = job.state_data.get('lyrics_metadata', {})
+    countdown_padding_seconds = None
+    lrc_has_countdown_padding = lyrics_metadata.get('has_countdown_padding', False)
+    if lrc_has_countdown_padding:
+        countdown_padding_seconds = lyrics_metadata.get('countdown_padding_seconds', 3.0)
+
+    if existing_instrumental:
+        ext = Path(existing_instrumental).suffix.lower()
+        instrumental_path = os.path.join(temp_dir, f"{base_name} (Instrumental User){ext}")
+    elif instrumental_selection == 'custom':
+        instrumental_path = os.path.join(temp_dir, f"{base_name} (Instrumental Custom).flac")
+    else:
+        instrumental_suffix = "Clean" if instrumental_selection == 'clean' else "Backing"
+        instrumental_path = os.path.join(temp_dir, f"{base_name} (Instrumental {instrumental_suffix}).flac")
+
+    # Get effective distribution settings (applies private track overrides if is_private=True)
+    from backend.services.job_defaults_service import get_effective_distribution_for_job
+    dist = get_effective_distribution_for_job(job)
+
+    # Duet CDG rendering: when is_duet is latched True on the job, the CDG
+    # path needs access to the reviewed segments so it can emit per-line
+    # singer tags. The orchestrator runs after _setup_working_directory,
+    # which downloads corrections_updated.json locally if the file_url exists.
+    is_duet = bool(job.state_data.get("is_duet", False))
+    duet_corrections_json_path = None
+    if is_duet:
+        # Prefer corrections_updated.json (post-review) over corrections.json
+        candidates = [
+            os.path.join(temp_dir, "corrections_updated.json"),
+            os.path.join(temp_dir, f"{base_name} (Lyrics Corrections).json"),
+            os.path.join(temp_dir, "corrections.json"),
+        ]
+        for candidate in candidates:
+            if os.path.isfile(candidate):
+                duet_corrections_json_path = candidate
+                break
+
+    return OrchestratorConfig(
+        job_id=job.job_id,
+        artist=job.artist,
+        title=job.title,
+
+        # Input files — use actual extension from GCS (PNG for new jobs, MOV for legacy)
+        title_video_path=os.path.join(temp_dir, f"{base_name} (Title){_screen_ext(job, 'title')}"),
+        # Use actual extension from GCS path (typically .mkv) instead of hardcoding .mov
+        karaoke_video_path=os.path.join(temp_dir, f"{base_name} (With Vocals){os.path.splitext(job.file_urls.get('videos', {}).get('with_vocals', '.mkv'))[1] or '.mkv'}"),
+        instrumental_audio_path=instrumental_path,
+        end_video_path=os.path.join(temp_dir, f"{base_name} (End){_screen_ext(job, 'end')}"),
+        lrc_file_path=os.path.join(temp_dir, f"{base_name} (Karaoke).lrc"),
+        title_jpg_path=os.path.join(temp_dir, f"{base_name} (Title).jpg"),
+
+        # Output directory
+        output_dir=temp_dir,
+
+        # Feature flags
+        enable_cdg=getattr(job, 'enable_cdg', False),
+        enable_txt=getattr(job, 'enable_txt', False),
+        enable_youtube_upload=dist.enable_youtube_upload,
+
+        # Service configurations (distribution settings from helper, respects is_private)
+        brand_prefix=dist.brand_prefix,
+        discord_webhook_url=dist.discord_webhook_url,
+        youtube_credentials=youtube_credentials,
+        youtube_description_template=dist.youtube_description,
+        cdg_styles=cdg_styles,
+
+        # Dropbox/GDrive (overridden for private tracks)
+        dropbox_path=dist.dropbox_path,
+        gdrive_folder_id=dist.gdrive_folder_id,
+
+        # Keep existing brand code
+        keep_brand_code=getattr(job, 'keep_brand_code', None),
+
+        # Instrumental selection (for GCE encoding)
+        instrumental_selection=instrumental_selection,
+
+        # Audio synchronization - pad instrumental to match countdown-padded vocals
+        countdown_padding_seconds=countdown_padding_seconds,
+
+        # CDG sync fix: track if LRC already has countdown timestamps
+        lrc_has_countdown_padding=lrc_has_countdown_padding,
+
+        # Duet CDG rendering
+        is_duet=is_duet,
+        duet_corrections_json_path=duet_corrections_json_path,
+
+        # Encoding backend - auto selects GCE if available
+        encoding_backend="auto",
+
+        # Server-side defaults
+        dry_run=False,
+        non_interactive=True,
+    )

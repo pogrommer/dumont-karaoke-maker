@@ -1,0 +1,2919 @@
+{
+  "upstream": "https://github.com/nomadkaraoke/karaoke-gen",
+  "upstream_base": "0dd5d404e59afb0049d7bf5b06105246ab41fcf5",
+  "snapshot_date": "2026-12-09",
+  "source": "Running installed karaoke_gen package, local webapp and tools; CPU defaults added in distribution copy.",
+  "excluded": [
+    "songs and output",
+    "models",
+    "credentials and local settings",
+    "legacy Next.js frontend",
+    "extra fonts and track artwork"
+  ],
+  "source_file_hashes_before_distribution_changes": [
+    {
+      "file": "karaoke_gen/__init__.py",
+      "sha256": "82b575080b44c2a1ee5af28e3c75805003d44b960e99e50ad202c6e9b9e042fc"
+    },
+    {
+      "file": "karaoke_gen/lyrics_processor.py",
+      "sha256": "1af08a12f71e0c8f75f9f74c8f9efbb40e0e0900505fc55e4979838a7d19e3c1"
+    },
+    {
+      "file": "karaoke_gen/video_background_processor.py",
+      "sha256": "95f315ee1d2a2d5b6da65971442afaa3d7561090b26b11513473d2f7299275b1"
+    },
+    {
+      "file": "karaoke_gen/file_handler.py",
+      "sha256": "8e73dce2416d1be3d7f8854f1d859aee669777894d99b90a7751e880337380df"
+    },
+    {
+      "file": "karaoke_gen/config.py",
+      "sha256": "2c164aa6fc1282d6bc628557d861455bee023f6d80c91b6ab019fe2827a1f1e8"
+    },
+    {
+      "file": "karaoke_gen/karaoke_gen.py",
+      "sha256": "90e2b0587fe5d935f9a45b5539cc825e91b82d052f829d935b040d9f80b5e752"
+    },
+    {
+      "file": "karaoke_gen/audio_processor.py",
+      "sha256": "77753341ebab17457c186537961be5107b91a05817840632393bb6c8e66941b3"
+    },
+    {
+      "file": "karaoke_gen/audio_fetcher.py",
+      "sha256": "12e3123bfc06d33d2575f410ff1182f247685020c1d51af6fc8b96219db5f250"
+    },
+    {
+      "file": "karaoke_gen/metadata.py",
+      "sha256": "4995ba4ee529906194f7c8117633dfad1f05e2f5978e77c2486af2d970f9fc0e"
+    },
+    {
+      "file": "karaoke_gen/style_loader.py",
+      "sha256": "741e281e837fe5bdc2d802eed3279492238f52bc285c26d4809c29205034bf69"
+    },
+    {
+      "file": "karaoke_gen/video_generator.py",
+      "sha256": "e1feab2f989fc88a8bc311c25f7b55dcf584be3053ff9a246626f71c9edd63b2"
+    },
+    {
+      "file": "karaoke_gen/utils/bulk_cli.py",
+      "sha256": "b364974e79d07fb4ccf0593ccb3f427dddd7974f2e1c19ef7bfad391fe301398"
+    },
+    {
+      "file": "karaoke_gen/utils/cli_args.py",
+      "sha256": "2b7a7b4be0660fbf8e1fe960f49af9edb7e1af05cbebe78d245ff836ad6fcb58"
+    },
+    {
+      "file": "karaoke_gen/utils/__init__.py",
+      "sha256": "5e8841db1d94292df21c42a0357f36d04888d3328e86ad439ca4f096e77c8b5d"
+    },
+    {
+      "file": "karaoke_gen/utils/remote_cli.py",
+      "sha256": "4618f9e95e732b1a9d7f9395ec4ee4451ec0f4b3f1e0b8473340688df270b885"
+    },
+    {
+      "file": "karaoke_gen/utils/gen_cli.py",
+      "sha256": "999beefb931b5b22df6b6ead4d437ccb999831367cb77ab62a2a8a2a0fc3b258"
+    },
+    {
+      "file": "karaoke_gen/instrumental_review/__init__.py",
+      "sha256": "c6135a6b8ad9326996ccf4f52cfba3b29fe1980febc505d9a90f44ee7cabb113"
+    },
+    {
+      "file": "karaoke_gen/instrumental_review/analyzer.py",
+      "sha256": "8f916c6b2aef370619fe8611712c65754cd7ad544da46784d0dea48991e6e490"
+    },
+    {
+      "file": "karaoke_gen/instrumental_review/editor.py",
+      "sha256": "fc31938ca324e568681ad2c6b53bc7cd4e76d8b272410fc3498d6bf1f50bba20"
+    },
+    {
+      "file": "karaoke_gen/instrumental_review/models.py",
+      "sha256": "71449bfc985e24ad1c19d2b1f5fe7dfbdb11bd1ae1ae075374a07340dde51eda"
+    },
+    {
+      "file": "karaoke_gen/instrumental_review/waveform.py",
+      "sha256": "43a2c13d9ac9003ea6cd9ed39917f74dfe20c188546131ee9892b2b4bb378528"
+    },
+    {
+      "file": "karaoke_gen/karaoke_finalise/__init__.py",
+      "sha256": "1ea67b4c8860b7fb5867e9dbfcd34269e8d601c17f68afbbc096394da5bf91e3"
+    },
+    {
+      "file": "karaoke_gen/karaoke_finalise/karaoke_finalise.py",
+      "sha256": "0b0059abb7638c0f07a1e4a792b4bed5f3fb029a9b982db181bc4754f814e5e5"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/__init__.py",
+      "sha256": "2a72f301f4ad688e1dfcc4afc8bedc1d582bfdb01c4a47493808d86bf5427ded"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/types.py",
+      "sha256": "d4d32d267c1f889483cbc479323f0a02560b685b4b6ae63c347545fd5762b9cc"
+    },
+    {
+      "file": "karaoke_gen/pipeline/__init__.py",
+      "sha256": "f8c6676dae2aa1baf5a860da986f4289e2e5da958264c101e7f62eafad9129e3"
+    },
+    {
+      "file": "karaoke_gen/pipeline/base.py",
+      "sha256": "ca0e0b226ecc73d111d330a665c52fe21b84928b524972bfd0e0058a8f9348d2"
+    },
+    {
+      "file": "karaoke_gen/pipeline/context.py",
+      "sha256": "57fc8859a872325325996a25246c36133f5fba5a9f389779af864b31031e27b1"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/utils/syllable_counter.py",
+      "sha256": "f0d0acf03bc4c03bb59926c5bb5bde7c7b697069a4ed571e4c004125444877ea"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/utils/tracing.py",
+      "sha256": "8df6db31f91bfc539f6b2659e663a2a6a6446e0bebac97a42d7ba94b34b364d4"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/utils/word_utils.py",
+      "sha256": "f9c306a63f5457817a22ca032805768b56a2a923bc788f751cc026fe282d54c9"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/storage/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/storage/dropbox.py",
+      "sha256": "0f26a6d542d3928c43d57e6dae4679746a795e10460a7f7df26a02f084bdfbaf"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/core/controller.py",
+      "sha256": "80d06263fffdef34c32baa21927984a6125c1cc4931d206f31efe8ff822f6eda"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/core/config.py",
+      "sha256": "dfae701e314bc1e5b870fa90c140d1ea5327dc24e6d2a8aa571338631d09b876"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/lrc_to_cdg.py",
+      "sha256": "2bcaaba94991433466f3d2e19aa5d7f5844422104949bbfd3541de39e368fe2f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/segment_resizer.py",
+      "sha256": "3ba02fe3d2caf017d6fafa46652a1250415c2a3a7b952b7878aaa0f72e55a7f2"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/countdown_processor.py",
+      "sha256": "8a2294b0a162c593656c7b3bf92242a7de3629edabaf8d06ddb8383137dead64"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/generator.py",
+      "sha256": "c06e7fd9604cb708b4600962d3f28fe1b427931ea5d68627eabe346938d494c1"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/video.py",
+      "sha256": "c53c23f4da0b68a43d6ac1fd5bafa2d92af15fbd44d3297611a994f451d0ebef"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdg.py",
+      "sha256": "3c7c652a4c21a4f94b357462c71bad23795879275f2c307117544a59f26d4f98"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/subtitles.py",
+      "sha256": "e70a433c77f5243725c97b332ec1e104aecace801cbb24e1e0531bd5c14d1785"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/plain_text.py",
+      "sha256": "e989b400bd22f8eeaf9edacb28e947c60dda5267c06b0cbfd748ea854ffa7b20"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/lyrics_file.py",
+      "sha256": "cf9181244707be0dc9346b0767d430657ca2e364825e763c6bb64504218ea079"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/review/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/review/session_store.py",
+      "sha256": "05245193882e66a7ccaa585b2502da3b00586f0054067ed6c8abec2541116b0f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/review/server.py",
+      "sha256": "d6f9a9ac07aabbae6dca6d0ee87febef8b9ea4679ce243c8a983ebac09c9391f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/transcribers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/transcribers/local_whisper.py",
+      "sha256": "9de25d83703ffa58a167f0c8e3540f94f7601daff1ef3e79cf9998b2b073b2e4"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/transcribers/audioshake.py",
+      "sha256": "c61a6f0c79141da1e21105b36167e141fabb1cc8ac73b9d1193cfb4d5a2c5742"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/transcribers/base_transcriber.py",
+      "sha256": "465f6bbf56377fc6e5fc324126e3b4f1f83d37e9b7a738aece912f5b3a307e8a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/transcribers/whisper.py",
+      "sha256": "e8dab43850eba191503620b888b73e032a9cc67296a255973ba7914a2ffa2e92"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/cli/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/cli/cli_main.py",
+      "sha256": "5511c270275ec2345edfcd0238a0a92768d64a667c9bb62442e08fd907adb8e6"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/operations.py",
+      "sha256": "468a7d083accd2463692f1fffb0dcee802bc25e48015c2cab93eed71d3f76b40"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/anchor_sequence.py",
+      "sha256": "afc989f521fdf6cd1ef48632dab6d2425f0927f35c33f1309429744495cb3ace"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/text_utils.py",
+      "sha256": "ed01caebe3d8ed1c751b5137d6c5a22c1c34d261e8ad10e8f8ce3828c1c5699b"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/corrector.py",
+      "sha256": "6175fc725eceb7f08dcdd662a34938ca883bd7325bcb1e786080adbe4eacc41d"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/relevance.py",
+      "sha256": "07d2cdee30e765743013809f4b1559dbdc62b23a1652dfd0c3240b299388d553"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/phrase_analyzer.py",
+      "sha256": "c43dab0558b9cc14ec42642031b046614e71283ddb271cfea20e8bba837ccc78"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/user_input_provider.py",
+      "sha256": "f8e8e3e1294a2719d8aa6f7fe81ed1dd654e01724c2d7939531ee5dcaebcbb13"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/base_lyrics_provider.py",
+      "sha256": "930c1e14117403f469d62fcb83f98b4d8578cb49780a13db895ba2758f3cb59f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/file_provider.py",
+      "sha256": "fe7eeca54d40df098ae9dc908e5fe844a6bc150ef45a0eea3be684deb63f2782"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/lrclib.py",
+      "sha256": "f28359510a03a77c97d9798b031089e9b64c0421667e5f823cb69201b42c82c6"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/spotify.py",
+      "sha256": "ab9690868f3c9ac4ed4ce281fbb48dcb58dd874232bc154a467be04b99eff73b"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/genius.py",
+      "sha256": "5bf74e49e81baf75f35359a60b3055f4bb5cfd4c573323b703e215718f266a05"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/lyrics/musixmatch.py",
+      "sha256": "e6e04c5bb1200917a4084c6d7cc269c3abe600b88cc9a8d821993699af37f4d5"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/pack.py",
+      "sha256": "b6e0fb51db777e95a2115467ccedd56ab50bc26436d50604fcc61ce974a9b9d8"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/config.py",
+      "sha256": "d66397c0b7dbb936afa3257edf29162bd7bc6193772478742376f76ee87511f0"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/cdg.py",
+      "sha256": "9c1aa4c3424ea22b3e348dbb0a4c076e52ee05aa0bfac1f225bd929ed5fb9bcb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/utils.py",
+      "sha256": "4cd70e9dc71e829c53dcea2059009ec72f01ac3a9f8a12c04a132fa9e33cd5cc"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/composer.py",
+      "sha256": "ffaecf06183cf84beb454013091cc41a1ce99ed2916f004feeec1fd38fd6fcc0"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/render.py",
+      "sha256": "21fe17139c7837762f3a2cb23ad970922e821755b48ab9e537e5878319f3902a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/ass_specs.txt",
+      "sha256": "afcd075575928d330653ba3634e25d1e460d058e925704957f40f2b257353979"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/__init__.py",
+      "sha256": "8b2a024ba00a6252d7fee573a6c3ccf8e1431b5c5571268e6bebacc2957244e7"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/event.py",
+      "sha256": "5d56c0ed847a5a015ae729eb804d91ee781ab96655672367f3a05fc8d2c5d2ef"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/config.py",
+      "sha256": "af28b071da3c3fc8c478d5c72940db35594466afa535123070f360796868e594"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/style.py",
+      "sha256": "03b1df96558664fb5eca6f7f1a386c9bcbfc71530e571794cb0d3a0e5ccea91b"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/ass.py",
+      "sha256": "7a1f93d13442ec19884d6e27748af1c1512895ac873620263c2d90009caffa22"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/lyrics_screen.py",
+      "sha256": "db0a195dfe0d966872ff57d2e953fb212163920f67c959f490e8820736a039f7"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/formatters.py",
+      "sha256": "871ff76b5828448550c0078dcaef67e1465c9e93bdbe6f3bc756a21cae530517"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/constants.py",
+      "sha256": "094c51ecadcb9e865e03b58cb8c60c00fb68d09ed55b72302a53ff55eed70740"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/section_detector.py",
+      "sha256": "109540608bb4f59a4bf797fd806567e1183355fc4d00f1fa08d2201be666d058"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/section_screen.py",
+      "sha256": "6fd1bbc57d2fbdd4c4f3844ed8b593dfdb7442c4c0ce9acd372e5d8025a53266"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/lyrics_line.py",
+      "sha256": "4c8879f9d569f6cf3f517e3aba90c3637121c0797feb0877d06152ddb018ad00"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/ass/phonetic_syllables.py",
+      "sha256": "5633b603483dc7cf59c1ae8870e6d46adbf9e280348b989c087e1ac8c92f6da7"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/fonts/Merriweather-96pt-Bold.ttf",
+      "sha256": "24ecd0d13b4abab2e827b3bce62d6868e0675e94dc18f991c83304addc9604eb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/wipeleft.png",
+      "sha256": "ee363a67e99d63de0f132f2cb66d8dd1c3c1f4c3cb826b1cfc0ede4621113567"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/topleftmusicalnotes.png",
+      "sha256": "702a6c4f8f42403f706a56714e805b9d0a36ba7244e647b9ec04a490b0f065a4"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/wipein.png",
+      "sha256": "856b96b766bcf5d6e08ff69176f5d8b8495ac616c968a268ca477881e38b7082"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/circlein.png",
+      "sha256": "8de45757549ff47acdf87ef5d3f5e3ea7b03934412f1119e7dd6b1743da5e052"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/spiral.png",
+      "sha256": "cd25e5f24db4f107ad0fbb49a7a90c415ca0b511281ef1bfc03462d2d7d872eb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/circleout.png",
+      "sha256": "b10e1848c88bcbbf2122e59482fa167aebe3fce2a62d4c43d972e0c79fbf0ea2"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/fizzle.png",
+      "sha256": "f234af8251304eebab16bd3bb3cdae05dc7c48b476c9307ae60fcd5c4e798e35"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/centertexttoplogobottomtext.png",
+      "sha256": "18af00a871cbdeae90192be109ce750b3790f93bd01a36007e3c4081c1b3655c"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/wiperight.png",
+      "sha256": "0f0dcde9ca89692c0bde8c03ab200ce16e7bdc499d3679237625e1a31582e329"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/largecentertexttoplogo.png",
+      "sha256": "5186a9d540df34c8ea43d4b75e827345ea22c286188557937e7192bf09c839de"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/rectangle.png",
+      "sha256": "1d75f50aa4716c912172a4fb922a1bb58be1da509b7156812f4582da02c330fc"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/transitions/wipeout.png",
+      "sha256": "6122ddbf644219e4a294e1adecf6132c03a505f2f86e87eef15a63f8f72c919a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/images/instrumental.png",
+      "sha256": "10a51c2491a3f7971e36ac3b33e3bd96d5f81d921a09a48a8c9b9c2950d349bf"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/output/cdgmaker/images/intro.png",
+      "sha256": "5de37a8bc68a69039b7d1c1c8074fc6a34002480d58d711dec2e6dbbb0edae25"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/feedback/__init__.py",
+      "sha256": "8b581dd156f8aaf973650de5a80ddf263b76f3c60fedff8c04fc0ecd9ed18e1e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/feedback/store.py",
+      "sha256": "4f8203cdfd5e440f67fb074b2eb2f2016d442d8817c0af518a42605ff0777cdf"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/feedback/schemas.py",
+      "sha256": "3a217f594a9caa210a2286eead833c916008ba7772f363d013b226b1d3fc5029"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/sound_alike.py",
+      "sha256": "0d924a1e6c44c83cf56d0be45b19874280ed3d874b5982b1942bcb67d7c84deb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/no_space_punct_match.py",
+      "sha256": "97c9bc77a855410334efac598ab85355ae3f01d543a8a458890d28b2c33bd514"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/word_operations.py",
+      "sha256": "838693544f22a92ebf3acfd0916825b9c65a4ec44a69289de8f0fffe190d36a8"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/syllables_match.py",
+      "sha256": "6f7021dbcbc64afc80d3931415a68d2926b9eebfc62b255565a330644334b83d"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/levenshtein.py",
+      "sha256": "d4dba590e00b2c811bda68ef3d7124d147d5b65ed5e44c5319e43c8e3e327d60"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/base.py",
+      "sha256": "212b6057e7340cf00d65c2c9d374b3a71a102a5848b4d4f1409d61f0d58a9803"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/extend_anchor.py",
+      "sha256": "f7a7708e9240a1d47019b6ccd75a11477467b9638a53bc89d6da5e6c8738d882"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/relaxed_word_count_match.py",
+      "sha256": "6a33497a579e5cbf6d56404da27bda04ff12c09141ea8e2081cd441655399882"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/word_count_match.py",
+      "sha256": "f0d2555d503687036dfe051ac605293b850a167159e8ed77b977832ced24dbc3"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/handlers/repeat.py",
+      "sha256": "38191d4f9cd1fc80cc75609ab50ebb3e7be54e89d7f115fb5a6b26a80285dd51"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/__init__.py",
+      "sha256": "a7b3c789e6eebd1b3c44394f0ecfbd80b64acd71b929f5a0ddf142743858ea91"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/agent.py",
+      "sha256": "578dd52df3c8a6e25924e6c4df848503508c30896c6793cea7c97e0582fa54f5"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/router.py",
+      "sha256": "6a43f6f00d257ed9ac9d2c8c396ea4ee24c2d69bf82c482295784891c7c9ce51"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/adapter.py",
+      "sha256": "e23649a76636a5533c27ca2dd24b5e399e098e069bef2e1185c1139ceaed4829"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/observability/langfuse_integration.py",
+      "sha256": "e6805fa054fe404c59b6d0f6c252335d18604a094d125145c33f04b77eaf668b"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/observability/performance.py",
+      "sha256": "7a48f380beb981fb354a9291fdb79fbb5c1d59953dc4395c69f266f21b52be4b"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/observability/__init__.py",
+      "sha256": "46e69ea55b25b5675a175685fd898d5494c9ebf6db343168dd2a7eaee06fc870"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/observability/metrics.py",
+      "sha256": "26cfe6ea58dd23a5e077d5fd787b5ba02b1ff608d8b0dd733afdff5d2c2380a9"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/feedback/retention.py",
+      "sha256": "754094b0a3c2cc7550c622cb05771d7c067936a886db9828d19e8615778ad2f6"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/feedback/store.py",
+      "sha256": "bb417feaf999950abe63c2e2111d976f0d6af6b8774891786df06736cf8c91ce"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/feedback/aggregator.py",
+      "sha256": "df6dedf0b0db136ea78bcdf0a3237bb95312b924219ea4e0c0973e77e2ae0dbb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/feedback/collector.py",
+      "sha256": "1d3fb67003ff6f1ec8bfed3eb6966fe77e1da35d758341654d4b765da2a852d0"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/__init__.py",
+      "sha256": "77be348675185105eb7f2a2b5b9017b7dd6becab53b4fe41844116e1f46f3e3a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/learning_data.py",
+      "sha256": "e3e0bb4c62b1869a4df6c370934ef4d9b30fe362fc57f30b5fff74866c66717e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/human_feedback.py",
+      "sha256": "7491d553f6403a6a8a66a9bc681b3add6b83f7b3757f5230c7969c4939de13b1"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/observability_metrics.py",
+      "sha256": "c4674ec4f76acfbe333f397c6c8a50444db1f25128491055061f20890d74e9df"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/ai_correction.py",
+      "sha256": "52b2bab55ed13d1b65da53c692aa43d444e7750c45e13e4adf9ead208078767e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/utils.py",
+      "sha256": "b57edf971081e1a2eb8195a41ee12dec6afc91a2e432c5f34dd59279ce97b2db"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/correction_session.py",
+      "sha256": "443b8c001dddc63cf6d6c4fa167f8d9fcd0b062cd7065ac0ffa09b14a6fb56c5"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/schemas.py",
+      "sha256": "b24597a869099eff4dbe6be392d06aac7ff83a1cb3836c7464cb1520d6d729d8"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/models/enums.py",
+      "sha256": "6a2e059b38496fd2333f8708991b01a471c3dbb5a07de0fc4088e55431f24eae"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/sound_alike.py",
+      "sha256": "054972e5b2d99b9278d68a0a149aef71e3b1a4e84c6e3a83149f469a62a95f48"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/__init__.py",
+      "sha256": "416b3430ce447e971ad93d5fa2d58262f09b5b76aaf94216b2307855ab75a362"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/registry.py",
+      "sha256": "679c08da960bd04fd9e8e47799645e48e69e4e0f1d1313fb7bd70ff3cdd8852c"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/no_error.py",
+      "sha256": "1d00509af44586f1838a2e1dd9731714552fcd58b3d2024ba399820eeb217bd3"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/complex_multi_error.py",
+      "sha256": "9ffa715e9233fa7eea20b76bdc7867f4e004f5af0265255b24804ffe67101fd3"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/background_vocals.py",
+      "sha256": "38c7c79b4bec6f5ef29dd8ecacd61d3d8fe35dbb6b2f23e8fb2a3c28871e509f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/repeated_section.py",
+      "sha256": "3f09ab3bf95a85ca08277a9e8b6d2ebaa66bb3ccf58b1728b82ef7bbbf22083f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/punctuation.py",
+      "sha256": "d60a164c9c185c59f8a7f8791b16068f632f3096d4aeb77c7e5b696126773ae7"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/base.py",
+      "sha256": "adf2ae55f1f66db0e03f1459f49dcd02baab745ae65115c9718ef6d8188def3d"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/extra_words.py",
+      "sha256": "6de28dd224e7ca456c248971333af977f060c7e76b6853fa19856a1487ef5da6"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/handlers/ambiguous.py",
+      "sha256": "3b45c462fc747802d9e3fccd00e85586bd437211219acf534ca744d31501a655"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/workflows/consensus_workflow.py",
+      "sha256": "80cb8b4d4c6481869c88cb08e32ad9482df08befbb57f3e0683344f9577a144f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/workflows/__init__.py",
+      "sha256": "3ac044c406c820ac49817e8529714e81c523206f40589415fdf11265574ef26a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/workflows/feedback_workflow.py",
+      "sha256": "2ac28b0f700feba6189977d49fe99566311160bb54d59b386beec2076cc37dab"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/workflows/correction_graph.py",
+      "sha256": "92064a9f3d21f5c1b511f856ec149297e912a50b49ad133f4bcea40278977c4e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/model_factory.py",
+      "sha256": "afb3affe1b1ff88a3aa78921c21e75130f4bb3a31fd8df58fc8e6b44efd24a08"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/__init__.py",
+      "sha256": "3d2ec2e2c2837dae92f654a8df71972116a608bb2fd099fbbb41ad5ee862443e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/langchain_bridge.py",
+      "sha256": "7e05998f35a20a5059d4d03a13ca5fd24a76de3ea9e7a1edaf2fe1eefb49dd93"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/config.py",
+      "sha256": "ee6e08de298e672bfee9e47c9b1b8af6f55da8f103706b950241207465aed74c"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/health.py",
+      "sha256": "17ca4763905062fca51910c65d41e995c009a280328aa54b461065e241c2d47f"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/constants.py",
+      "sha256": "7172f3293c8556df6aeb041dfe059cbf7119e529b6ec0380cfa3723daa5c7acb"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/circuit_breaker.py",
+      "sha256": "0f7260e181eabf2e20ce5c5f9002daecfcedc9842925bf0dc090289cc4b44d22"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/response_cache.py",
+      "sha256": "072afb7d026c81430596cbc77950b14e21638e76ec83728894498412d028f86c"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/base.py",
+      "sha256": "6c4c6e9ed30b2c89cc99658dccdf35fd271640984d61bb65177c19621957faac"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/retry_executor.py",
+      "sha256": "857db5670cb6712102030ee4d779dd1229d646ac23a38c58a12090d81d8251fd"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/providers/response_parser.py",
+      "sha256": "7362b2a4cfb21db2175da907579b3eaa1f1f97c161b2c2cf568de925bc80886e"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/prompts/__init__.py",
+      "sha256": "ae2899f9fe2396fab8423b720a99affac4b37dc2f2ecef7da4c0705751f952c7"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/prompts/classifier.py",
+      "sha256": "1705122f9f58fb9abd2750835bc8b2cf289a8dccb8faeab93337d6bb421ffd8a"
+    },
+    {
+      "file": "karaoke_gen/lyrics_transcriber/correction/agentic/prompts/langfuse_prompts.py",
+      "sha256": "863421c98fc606e66dfe863d0da72eb57bc0f5d242664b116367ca9af7899bf0"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/__init__.py",
+      "sha256": "8c8cd713c9eea6b026afca20ff6a20e2ec24b43cd29996dbfb3af8cc25d47362"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/screens.py",
+      "sha256": "e420ae8dcecbb18daaaec83b8ed9880b61e16853120e8f3915f152aa34c41118"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/finalize.py",
+      "sha256": "f65ceb02f9a7edb87f455f24130e4b953d283f6219298aa950d0286c6083a01b"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/separation.py",
+      "sha256": "c761f944b18f316a6d5b32a7a8438d2da1f8447f6a3e929661e21f1df1660ac1"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/render.py",
+      "sha256": "fcafa3f078ea3fe9214e038aa749c1edd1f42a5397678c3cf9935f2181e73551"
+    },
+    {
+      "file": "karaoke_gen/pipeline/stages/transcription.py",
+      "sha256": "88f3fc4166f05d51844be2f4f283ea1f393cf94d5560bcc47f7b5574cb0ec48e"
+    },
+    {
+      "file": "karaoke_gen/pipeline/executors/__init__.py",
+      "sha256": "4f21abf2a08665976b05a8b5459390ebd83a5b1c5476b1cb201f070f9be5bf4a"
+    },
+    {
+      "file": "karaoke_gen/pipeline/executors/local.py",
+      "sha256": "becfd953e644a58ea94b3a5f0e8cd7c990e7d43dc4c1025948504c50ea6ac757"
+    },
+    {
+      "file": "karaoke_gen/pipeline/executors/remote.py",
+      "sha256": "4f182c3a449f96d37234add15d93b7559b450ff9d853af064e711c599722867c"
+    },
+    {
+      "file": "webapp/run_web.sh",
+      "sha256": "5185347f080560052f871802c81f9bebe976b0075498dc20f4ac27a191b36bae"
+    },
+    {
+      "file": "webapp/help.ru.json",
+      "sha256": "9c8e758d986b1c725a3b622966f1a26f118bc4f8286c44f925f307632af9fc84"
+    },
+    {
+      "file": "webapp/help.en.json",
+      "sha256": "ec8af40f9426e85de477a1cb05a87caa029ef821aff95168bfebda2dff49edff"
+    },
+    {
+      "file": "webapp/server.py",
+      "sha256": "c2354ee48afa8767a6dd4da623ac6b88cdc335dbe902a88d0b62ada2ae8a78a9"
+    },
+    {
+      "file": "webapp/static/app.css",
+      "sha256": "faaac9d6327d8b622cd877fab45999eeb5ae0e68ec27c425d78d478e188a0df6"
+    },
+    {
+      "file": "webapp/static/design.js",
+      "sha256": "efd100577160986f1846aebf1ff2e65594bb51ed48952fe5df374ee1d080fded"
+    },
+    {
+      "file": "webapp/static/app.js",
+      "sha256": "b625702c3ba262c8ffcf15f610831153448da73aba3256f92e31a3c707ab95f1"
+    },
+    {
+      "file": "webapp/static/index.html",
+      "sha256": "ebd9d6e0ead60fd739b97030842c988022da936f5c45c4ecd561fb37e7533b73"
+    },
+    {
+      "file": "webapp/static/i18n.js",
+      "sha256": "c103a63b68c783725f36da42228a38ac38a2ed26d97433313775d8ab33671e2c"
+    },
+    {
+      "file": "tools/APPLE_LIBRARY.md",
+      "sha256": "5dd078a4adf5bd191d610c3df3ea1c419774c05572c02037f4cd284a1c9884c3"
+    },
+    {
+      "file": "tools/lyricdown.py",
+      "sha256": "e2292662c53bc3e1aef9082a63867081facc662e1d3961e9c1ea1151a78afdc5"
+    },
+    {
+      "file": "tools/split_compounds.py",
+      "sha256": "972602558b24e4004b149afd147697b824df05bf311145dd6a026739ec078f15"
+    },
+    {
+      "file": "tools/resheet.py",
+      "sha256": "807bd1770ab1d17e2de2ca2e148608128146d6cd65e8c27435716a5fa9cb2576"
+    },
+    {
+      "file": "tools/validate_timings.py",
+      "sha256": "745343524695fa2c50c8a901b52c861539ee97e109b0a1e1a95f9dbca04b3127"
+    },
+    {
+      "file": "tools/qwen-runtime-excludes.txt",
+      "sha256": "ec9c00ed701fc9522b6a9e858b4b45a0be45d7464352c82a79decdaf57b7cffc"
+    },
+    {
+      "file": "tools/measure_layout.py",
+      "sha256": "bc38e4222319b03c3b958be808ec2c31a0c2c8e4d2f8cb35c9b7e24be9c2f046"
+    },
+    {
+      "file": "tools/test_timing_review.py",
+      "sha256": "7ae746d93495d819ab374ea178e0aca77a72bed6e1aa99294e32820f92afde53"
+    },
+    {
+      "file": "tools/check_alignment.py",
+      "sha256": "b25f0bcd3c7ac759b7d6c2a44bd18788844cda830920fdf4e72e24c69b6b8c22"
+    },
+    {
+      "file": "tools/title_karaoke_top.py",
+      "sha256": "4766c0e7386524f9ff6b7f215b0c0fd5fcab6c28ac2061444e9f024b33b58ec8"
+    },
+    {
+      "file": "tools/fire_text.py",
+      "sha256": "67d906bc62d93982d8a336721c1c90887122308d4bbc30a4a35bdc182775d419"
+    },
+    {
+      "file": "tools/check_ready.py",
+      "sha256": "32b8662177580b894e2f52fb62075620e78f71e9bdc3ff5c9a7716399cb865a0"
+    },
+    {
+      "file": "tools/simins_countdown.py",
+      "sha256": "18541890e273ae053f8147da4b2ee123d4e6ba1582aab57b16f64010f716e29b"
+    },
+    {
+      "file": "tools/smoke_fx.py",
+      "sha256": "166f3f165f853bd555dd0759627b1b474d0124e4fe5a7d536c74450b1d5280e6"
+    },
+    {
+      "file": "tools/QWEN_ASR.md",
+      "sha256": "c4b00126e4b4fe71f6c5e96a5d8c44647e2cb0a3d7279d693f0b4526b5d3f3ec"
+    },
+    {
+      "file": "tools/build_final.py",
+      "sha256": "8eadc6d8a91c2d0ebbef55a21b9f29abd273ae6324633d60942705d9430ddd27"
+    },
+    {
+      "file": "tools/setup_qwen_asr.sh",
+      "sha256": "1d28ea88466b84658dfd2823b3e187a93d6c23a455e0bc2ca4e0086c5a6f057c"
+    },
+    {
+      "file": "tools/candy_sizes.py",
+      "sha256": "c4c092fc04fa4a583cce663304cc9cae17139e2454bd68fc69c02b3181618932"
+    },
+    {
+      "file": "tools/test_editor_sessions.py",
+      "sha256": "0efc039d66d945c8950f144804617533dd76724ee09f37e7e1813f5f8ee3f89f"
+    },
+    {
+      "file": "tools/build_theme.py",
+      "sha256": "401e38ca4cddbbb51e76ecfe929e0a8cf574368eb26fb51aa56fa756f2167dab"
+    },
+    {
+      "file": "tools/realign_lines.py",
+      "sha256": "b59ce0952ecf805d1e5e9fd8c693748ab6f9eb32f0da9288fb708debad8c883a"
+    },
+    {
+      "file": "tools/trim_trailing_events.py",
+      "sha256": "58febd5c2393145ce611c8a72dec5b02e1148f4e4f823ef002ca1461ebf7982e"
+    },
+    {
+      "file": "tools/plan_pages.py",
+      "sha256": "96cc2ed3a1d2ac83b33a08517e3a0d257aba320d8c4903d7e4dab9ad470afb65"
+    },
+    {
+      "file": "tools/align_span.py",
+      "sha256": "edd746bade5bc961bcf43d749594dc9600454196ea640a5cb95c27f63ea26cff"
+    },
+    {
+      "file": "tools/simins_preview.py",
+      "sha256": "95817541e62129a51d48c620c833bd1ba9c0ab9d851709e3aeaf65f69633ccfd"
+    },
+    {
+      "file": "tools/analyse_marks.py",
+      "sha256": "6ce4a0756a89dc50ee66f867ef3b641500f0dbf21a3b175a9cb017064fe3c87e"
+    },
+    {
+      "file": "tools/test_qwen_timings.py",
+      "sha256": "9abfb309363e93eb63b71ce4045e9ae6eaf4266fbc2cbae929e2386f4157dcf4"
+    },
+    {
+      "file": "tools/plan_after_resize.py",
+      "sha256": "0ff192c83c7985304c46f228121ff49203e34280fd733c0e51662437182dad42"
+    },
+    {
+      "file": "tools/page_plan.py",
+      "sha256": "9ff2412c354ceb8655ffe11f7ee801ee3665649e77631d1b534d34e1bb83f926"
+    },
+    {
+      "file": "tools/lrc_to_project.py",
+      "sha256": "675156805d9a733b90dd792e8b8f3e4b9912e2fd149f81dc4513a8f1b65c3aa0"
+    },
+    {
+      "file": "tools/cut_lettering.py",
+      "sha256": "0d9a21bbb3786c9454f8031fcbbe4d1cc5fe16d8c1c0ee222cc957647d207a2f"
+    },
+    {
+      "file": "tools/cue_track.py",
+      "sha256": "51794868210454f7b72a8b929a185372e7721f29c3def435027fd791dcdcc7b0"
+    },
+    {
+      "file": "tools/glow_fx.py",
+      "sha256": "88666c3afb40a9f5cf514a2cc7953df7190ce56701655afee2b0f16f31e69e93"
+    },
+    {
+      "file": "tools/title_reset_text.py",
+      "sha256": "078ca86acf155084cf179015cfc0db58593a422318c4042b783629e433184179"
+    },
+    {
+      "file": "tools/copy_block.py",
+      "sha256": "13635afb2b1c4ed7d1bb78c62526e28d008ba83616723b6795bc4d473e20a66b"
+    },
+    {
+      "file": "tools/editor_sessions.py",
+      "sha256": "374769de4a1d1f86e4dd91e5bad83a7f5db5ce10e8924207d3afea2a38eb79e4"
+    },
+    {
+      "file": "tools/split_hyphens.py",
+      "sha256": "79ad108121e6afb0f3f6c2cf03f179e57cb979b77fe035a0d61dbce2c52f8f8c"
+    },
+    {
+      "file": "tools/peek_sticker.py",
+      "sha256": "a4a413ea8b7eef46d50ab6d67cb842583356208074378a9e05ad328421fa0c4f"
+    },
+    {
+      "file": "tools/candy_bounce.py",
+      "sha256": "226ec1f8d1f5bb9288d4e9d8b3cd31ee35d38059b2182ed511bbe9f2bfc82396"
+    },
+    {
+      "file": "tools/timing_server.py",
+      "sha256": "4706954353fc9e989cce47b97ad5b927e3824b044402b69a2412abd9cd45e140"
+    },
+    {
+      "file": "tools/underline_words.py",
+      "sha256": "a2bd660f5b7cb08073ef087cb54a24e3822073f8b6eae5f0ba6e5b6748d890ce"
+    },
+    {
+      "file": "tools/keep_chorus.py",
+      "sha256": "d1fa57a97ff2b35bbfb9761ffb3e18dbcc1b31d2fd4755c27c784907ea0f88c9"
+    },
+    {
+      "file": "tools/align_words.py",
+      "sha256": "0b73f96c41e4a9dbf2ad07ff0c99553fd1f22fbed2be00add0189550efee824c"
+    },
+    {
+      "file": "tools/head_shake.py",
+      "sha256": "fb2ba95acbbb869e30c4c476985f6f02dedd41855a5442eae4f6e95df7b7b48b"
+    },
+    {
+      "file": "tools/TIMING_MARKS.md",
+      "sha256": "44168c0dc5b8b7e292057811e47e246347e673f1c60c631abe2e7665fcbd0747"
+    },
+    {
+      "file": "tools/TRACK_FORM.md",
+      "sha256": "72ac2e06ffeef8cdd84ebcfefac5880e8482817b9c7e7ed78ada4a5d0cc4a87a"
+    },
+    {
+      "file": "tools/title_topline.py",
+      "sha256": "54156b2a86b4873a8b9c1c0da8e36e7077587b0df6f9a7c32261ae4c693cdea4"
+    },
+    {
+      "file": "tools/rewrap_lines.py",
+      "sha256": "066159770f3a99395ddd2b3ec4eded4975f602ed42b4a380ca83e8ecb4cafab9"
+    },
+    {
+      "file": "tools/test_apple_library.py",
+      "sha256": "c2eb70b5ab24509af8f9ab49b197de56823b779f874dad5b9ec301f4c700f0f6"
+    },
+    {
+      "file": "tools/diff_sheet.py",
+      "sha256": "ae5142613978adf3cb505b09b1e2affec8dc2da4c0e1a006506221705580e3c4"
+    },
+    {
+      "file": "tools/page_mockup.py",
+      "sha256": "cfd443e9e270b32cf65cd1f4e7fd9249a9857b128882e722364e353ed6ef830c"
+    },
+    {
+      "file": "tools/usdb_import.py",
+      "sha256": "bf6983b3ef70af44f4280a021c91ebebf002e43c4e0b1042a0cb891ab3e1de3f"
+    },
+    {
+      "file": "tools/_reencode_720.py",
+      "sha256": "c7f9c0ea02ee689401545dc4053b9312064a0b92ef19b83216456a9090886869"
+    },
+    {
+      "file": "tools/find_chorus.py",
+      "sha256": "adf72470c2a673658a54b4e5d87936405028ef51547a7cbf96bd84afcda0d96c"
+    },
+    {
+      "file": "tools/shrink_wide_lines.py",
+      "sha256": "45fb3e07dd3e9d9af977ffb575dad898fa57b6c7fd670867b7bef8d1151db9e5"
+    },
+    {
+      "file": "tools/place_lines.py",
+      "sha256": "5857612227638a7b51f57532844bdd5768d0dc36d23b02695b68954e98902ae7"
+    },
+    {
+      "file": "tools/aegisub_io.py",
+      "sha256": "71bb15b0acdd38d8dbfaf9e601e3abbfc9ca72694e8c3958502056d602d9e618"
+    },
+    {
+      "file": "tools/candy_cut.py",
+      "sha256": "dd1fc549572541332dcddc1a1ceb6c2d9682de3f48620fe1440fbf10de280550"
+    },
+    {
+      "file": "tools/palette.py",
+      "sha256": "9391dc62c786069eca9563da20683748f82d7955717025fe32e6b92d6abc1f4d"
+    },
+    {
+      "file": "tools/transcribe_qwen.py",
+      "sha256": "8308eb358ee2f7ac4c97d40cb042d256613bb4c39bd19767ea785d7b2857d134"
+    },
+    {
+      "file": "tools/keep_vocal_gaps.py",
+      "sha256": "d962279d5b8300d528c4d4726f5bb71143e163147f6b05f7fec467ad399c49e8"
+    },
+    {
+      "file": "tools/edit_lines.py",
+      "sha256": "b97e0f42658a8555a2ea6cc67bc9da456add88d7f1d8a3da667317b9fb42ee57"
+    },
+    {
+      "file": "tools/simins_storyboard.py",
+      "sha256": "e9c326111918cba116a913d63361501a2d5d11a19209a2f19da814039cd36ff1"
+    },
+    {
+      "file": "tools/cross_wall.py",
+      "sha256": "874fbb100739b6b820ea7ba15022a4b8f5bef2cf13c0afe6e62954c0a74065c5"
+    },
+    {
+      "file": "tools/split_face.py",
+      "sha256": "667b1822cc4e753ddb302a47be36280a2f70fb898531b3cc7a2bc0895ebde846"
+    },
+    {
+      "file": "tools/make_layers.py",
+      "sha256": "7c60769866fe6b56d7d652706ee626f54cc3f4c97765ce9ca61a60a706fd5551"
+    },
+    {
+      "file": "tools/probe_span.py",
+      "sha256": "11a85abc2196a55d034b623cc5652f9fbdc31ad28228dffd214210ab4395e2ab"
+    },
+    {
+      "file": "tools/strip_parenthetical.py",
+      "sha256": "55cf629bec54bc67ef68d70f66b559ec0852a0ca9cc6302f9a06cb21f3939525"
+    },
+    {
+      "file": "tools/fire_fx.py",
+      "sha256": "10b67da08300f3e571ffa557112b5f02fca25677ded0cfc0646f060d1be37750"
+    },
+    {
+      "file": "tools/lrc_align.py",
+      "sha256": "75fd52897e67775ca6e2bb3f27049f2f70b0452c48cbceb96e41a1e3e9d6436a"
+    },
+    {
+      "file": "tools/apple_library.py",
+      "sha256": "b9934618cb5334ccb91f1bfa8f497616522e2dd610af616dd4249073471fed1d"
+    },
+    {
+      "file": "tools/make_title.py",
+      "sha256": "1be80c24e7b8d6e63cc148dbf92e9b3ed498a7cc78e4ad7933eabd39a73b247b"
+    },
+    {
+      "file": "tools/test_vocal_marks.py",
+      "sha256": "ea35e107ac7170148cd08990db233c21f284f00c86eb10f1cb4d53f3863ea4d1"
+    },
+    {
+      "file": "tools/test_anchor_modes.py",
+      "sha256": "a21c4a7f6de53a35c0127a812151813423b4d6291aeb7331208f9d1d0034bffe"
+    },
+    {
+      "file": "tools/check_code_drift.py",
+      "sha256": "73fbe9ea397078827d83dc8c02642cef5cffdbd6e55cda9c6137eb31c82277c7"
+    },
+    {
+      "file": "tools/tighten_alignment.py",
+      "sha256": "4ecad06cc3d43dcddb9114d12d8c772e263886158766f143dbe8071278b93f19"
+    },
+    {
+      "file": "tools/retext_lines.py",
+      "sha256": "6a0cbb2bda09235b3452f1efbd82f27ae7343f9fc265e1cb899513191a1e1fab"
+    },
+    {
+      "file": "tools/fix_line.py",
+      "sha256": "8eab62966ee0d912bb5e9630b75fae99ab31995f155fd8133de32b5e952c0dd8"
+    },
+    {
+      "file": "tools/TIMING_TEXT_SYNC.md",
+      "sha256": "fdecd6864d07f6f6a421e1de4f359a87f55e0ddbc315d7158ce4e918f32e5274"
+    },
+    {
+      "file": "tools/neon_fx.py",
+      "sha256": "bddcfe0e2a9f9f6bf164ede974980e5b2c43a87e26dc0dde86b610c7900d435c"
+    },
+    {
+      "file": "tools/tear_from_shake.py",
+      "sha256": "e96c300fac7467da5c6a08f4e9c5ebefa4dad8804cbe960a31c4308b4c1b6153"
+    },
+    {
+      "file": "tools/gen_variant.py",
+      "sha256": "7e9f0610e3b0180256de3527561667c391761f5ec7a2cb22de8a2695c3b7187f"
+    },
+    {
+      "file": "tools/zones_fx.py",
+      "sha256": "ccd952afb27b7076faa1aea822978dfd4c37f42b4aea4b1c898fab163c7e19f3"
+    },
+    {
+      "file": "tools/tint_ass.py",
+      "sha256": "49bff356f462ba76cc152434cc7e355dfe239550ef43a60308b14d2f12a859a6"
+    },
+    {
+      "file": "tools/simins_full.py",
+      "sha256": "ddfd38a6ec378370f38d81e603ec835ec093b77cd1711d642ce9eb607592c72f"
+    },
+    {
+      "file": "tools/ANCHOR_MODES.md",
+      "sha256": "d9699265f7967c513d7d58343c402880be9fcd443716139a7f57d62d526e8a93"
+    },
+    {
+      "file": "tools/align_reference.py",
+      "sha256": "efdcdc658c29534330079bfb82b611e779574d10d578c1907833ff3fbce7fee4"
+    },
+    {
+      "file": "tools/qwen_timings.py",
+      "sha256": "5600838b6c9b4598476e760b0b0f39fc3e992a6ed70071761e8617f9eb403513"
+    },
+    {
+      "file": "tools/set_theme.py",
+      "sha256": "170ee1dedf692b6c3e33e3dcd58da4076586cbfa56f84faf37712af60123c2d2"
+    },
+    {
+      "file": "tools/split_long_lines.py",
+      "sha256": "4449eb307fb220de5325bec4dd12f9d4989d14827e69fdd7400c5260736d2bf2"
+    },
+    {
+      "file": "tools/_rebuild_720.py",
+      "sha256": "a05d84ecc75e1f9d9ea03b2c17f506c42a06d832a9308fcad5b046b6e907607c"
+    },
+    {
+      "file": "tools/WAVE_AUTOSCALE.md",
+      "sha256": "df7863b508e40b55a3247a190d94cda8d34e321b127736e0198fb98a1f754b60"
+    },
+    {
+      "file": "tools/rewrap_syntax.py",
+      "sha256": "b83bcb117a96d5e6e64564fdd1dbf839af2051dee3b17511d4232b827a35bf8b"
+    },
+    {
+      "file": "tools/page_groups.py",
+      "sha256": "66ad98f651062573d24596cb9fb046a8936e39e7e4a6ea0e79a6e0a63d3d5a25"
+    },
+    {
+      "file": "tools/title_black.py",
+      "sha256": "ef9d29f485875bf47f784684dddee65adc8dc86f95615bb994311bda96ef38a8"
+    },
+    {
+      "file": "tools/pressgang_source.py",
+      "sha256": "997b8b62e847a79b18d8b8b1110d8bc6c918b2966df110da95c9335dfe189075"
+    },
+    {
+      "file": "tools/gen_ass.py",
+      "sha256": "ea9e3a3797f17a11b935b04d02ecd486c8b3206c0d9f74dd7053f11502aa5084"
+    },
+    {
+      "file": "tools/patch_instrumental.py",
+      "sha256": "7e24b798dbde10c730f36dad3c6872da8d6cb807e05250deb60c18d4f36bca77"
+    },
+    {
+      "file": "tools/syllables.py",
+      "sha256": "aee5a22bf0bf353fdd3c17b113a9bd7dcd05f5482b048e869ac38d48d123bac0"
+    },
+    {
+      "file": "tools/chevy_fx.py",
+      "sha256": "a9c1b019d6397a58d919500345665dc63e586097cb1dd82f1a415c342821554d"
+    },
+    {
+      "file": "tools/compare_against_review.py",
+      "sha256": "560b50377833912013811ff04991dc7b4b78d2f4947ca68939bccc77aed8b89e"
+    },
+    {
+      "file": "tools/find_phrase.py",
+      "sha256": "b15669e6101707ac53f049b7c79da79c092992938c5c9c3cf5eb5a0c25428a76"
+    },
+    {
+      "file": "tools/colour_mockup.py",
+      "sha256": "5126c389dce13e3c8629a4b52687d1099cbd208b0b7c1aa2c5318f0f2d772428"
+    },
+    {
+      "file": "tools/realign_between_anchors.py",
+      "sha256": "b3463e142aeb5f6ddd39c1b41d994d693c31ba97fba6bc049b24f591f753beee"
+    },
+    {
+      "file": "tools/make_background.py",
+      "sha256": "b20d6fa3b38ad8161841f185e484f42ab9f1ab6be50441f34caaafbf0919b457"
+    },
+    {
+      "file": "tools/cover_backdrop.py",
+      "sha256": "78e15fcd988e48b289fffbebb1233bf5084a021d0e4d9145daa42e525eb110c4"
+    },
+    {
+      "file": "tools/make_region_editor.py",
+      "sha256": "aff6ccd3beef2abf2bad816b94d9e94098c771344f81aab65ed3693228ebbded"
+    },
+    {
+      "file": "tools/test_editor_text_sync.py",
+      "sha256": "b0cab2c8945569a67edd39e81d52e116722b8df4df10ac122dcf510a2b9552b9"
+    },
+    {
+      "file": "tools/TIMING_SESSIONS.md",
+      "sha256": "f24a66c263aae1ef4e3de8cab155e9c7121f917f9c43bb441aabc0010ffc1197"
+    },
+    {
+      "file": "tools/beat_shake.py",
+      "sha256": "f0fba4357276cc039b31ad82ceca6836e55be9453a7dda5bb223178676a92e57"
+    },
+    {
+      "file": "tools/font_specimens.py",
+      "sha256": "1b1703e9e2286861129b49a452b9a64c5e43e62623e424278fa030c039cb82bb"
+    },
+    {
+      "file": "tools/stems.py",
+      "sha256": "81ae85a8dc40de09f2277bbe41d23d0412cadf3105353a63cb12de8d4bee9d4b"
+    },
+    {
+      "file": "tools/prepare_sheet.py",
+      "sha256": "db2ede43e6f1671394fd08d89fef4f462cfdf7389ec51f48ff5a9f90f0b722d5"
+    },
+    {
+      "file": "tools/test_lyricdown.py",
+      "sha256": "bf9995f9e6e07579b649a587cddc04263b32b3c06815b1cf0ff056c6d8a3245b"
+    },
+    {
+      "file": "tools/make_player.py",
+      "sha256": "c52b6ada8b226b2be047c0fe1e7b01d2141f887fe4d053decaf25d0a5a57b8a9"
+    },
+    {
+      "file": "tools/intro_drift.py",
+      "sha256": "54a591d172224e56e31f27f3cfc2a4de2dc94c676d94626edb01e12637855e93"
+    },
+    {
+      "file": "tools/side_fx.py",
+      "sha256": "25c1367121bc75f9ca9e39a9b8320357ae918451f109bc2803979041b0d609de"
+    },
+    {
+      "file": "tools/line_anchors.py",
+      "sha256": "1395d57fe6917c3d296bda5a586b3e0b2eec1a34904db3444c71b9a77f3a937e"
+    },
+    {
+      "file": "tools/rename_by_resolution.py",
+      "sha256": "930fe38121cdf9bfb7950c1702233c87111a385e64cf5fee30ec36a138427253"
+    },
+    {
+      "file": "tools/TIMING_REVIEW.md",
+      "sha256": "7cdafb52dedabc4756984edd9800f688b1aed3ca913fb2edda01e973bf383003"
+    },
+    {
+      "file": "tools/pendulum_loop.py",
+      "sha256": "c432ce4513183ec2221270219a87ceffe161daa4e671c1858724d21578bdc07e"
+    },
+    {
+      "file": "backend/quick-check.sh",
+      "sha256": "3d4bc7d305da1b35ab816c30246e4ce01c71b77bd50389a674474be957a95476"
+    },
+    {
+      "file": "backend/Dockerfile",
+      "sha256": "0f19afee12d74c5963f3e814dca1cfc82af17f8f28d46b0b412690ff9d244d76"
+    },
+    {
+      "file": "backend/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/Dockerfile.base",
+      "sha256": "11cd40ce016fa47d34081178e09ec4c8368b96e6c88ef6913de9fdf92782d93f"
+    },
+    {
+      "file": "backend/requirements.txt",
+      "sha256": "3a16c56c1bce4d16d95f67e09417379dc0b88e320cb15913fd8ed9e44dd8e6f9"
+    },
+    {
+      "file": "backend/Dockerfile.gpu-base",
+      "sha256": "17ae003539b62d765682628828227503e6ee94d0b36b47647a93f29d4b2fa1ad"
+    },
+    {
+      "file": "backend/cloudbuild-gpu-base.yaml",
+      "sha256": "53adbaaf0c3a00878eda98beb427050b506ecf9f0cf2abb91b5a58a60fea8a95"
+    },
+    {
+      "file": "backend/config.py",
+      "sha256": "ba8cd17231839b1196dd2e03b19ae576121ca856d8324a846a85a569035b476d"
+    },
+    {
+      "file": "backend/validate.py",
+      "sha256": "bbc9572a70b5a1c5ca01a631368084f5d46b86fa18235d57ad3b5a588a7e1cbc"
+    },
+    {
+      "file": "backend/.coveragerc",
+      "sha256": "e8ad7a4a083f61598549f31f32aaf5e9c331073d1fc8897c68545736eeb2f337"
+    },
+    {
+      "file": "backend/.gitignore",
+      "sha256": "b867ee79510c593841bc96b0a24db763f67da6bdce1366f712b9f1df6cd336d9"
+    },
+    {
+      "file": "backend/version.py",
+      "sha256": "937d337afb9e3ed10a3c82378d875415cbd7cbe63a22735e0468013468d33567"
+    },
+    {
+      "file": "backend/pyproject.toml",
+      "sha256": "2c0bc45f1412448f785d0730a419ae4a812edfadf8d473aee778a282c37a755b"
+    },
+    {
+      "file": "backend/i18n.py",
+      "sha256": "cc81818c5d74db98842bbe1b62f0923d436af72801cd6ade8a0cc53d74791b11"
+    },
+    {
+      "file": "backend/exceptions.py",
+      "sha256": "380c0d924a2fc5d6b004f08b9b6bb1e96d804aaa79dbdfe3fcaefba2f78a264e"
+    },
+    {
+      "file": "backend/README.md",
+      "sha256": "25d9af1910d7f39a9a0dae132c09ffed51753b7fd53b0eb6814b907d886405dd"
+    },
+    {
+      "file": "backend/run_tests.sh",
+      "sha256": "07af54a2ca789e754b195929b1081f94ccef8d6705acbc4fc9f2845785b08dd7"
+    },
+    {
+      "file": "backend/main.py",
+      "sha256": "6fc816d1a79322ab1b740e0b46a974e82108a5ab7ec105c95fb55fb5a98060d4"
+    },
+    {
+      "file": "backend/utils/request_helpers.py",
+      "sha256": "dde4e41e0a50c67937cbe067c1a9f4973a7d82b7504e7f97a584b7355a6f3133"
+    },
+    {
+      "file": "backend/utils/test_data.py",
+      "sha256": "1b33534dbb9b5daf2cb6feae4561f5ca042f0791f4e614cc2b7f874473bf9518"
+    },
+    {
+      "file": "backend/services/credit_evaluation_service.py",
+      "sha256": "100d37d8f0e78e90299c37cf5933894dc7ae11b60c7901923b9171c0460a5c9d"
+    },
+    {
+      "file": "backend/services/encoding_worker_manager.py",
+      "sha256": "c42ff235842a813c3953e9f2ede44bf7ff8eafc42b0ec349a119d90fc4ae63e2"
+    },
+    {
+      "file": "backend/services/encoding_service.py",
+      "sha256": "f3ef46c3f9d2f8c238bb5cc4a527de0fb268d6c8e62f94fdf223f3a7f368b2b3"
+    },
+    {
+      "file": "backend/services/encoding_interface.py",
+      "sha256": "0f9f95a5ad438d970d9e63c488f34fb591c0dcdc5b725c894b8445eb0fbdc414"
+    },
+    {
+      "file": "backend/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/services/audio_edit_service.py",
+      "sha256": "cf8af44dd621816588185549b06dfb1008c0f18eeaf02f0165cbb0f4dab4e46e"
+    },
+    {
+      "file": "backend/services/spacy_preloader.py",
+      "sha256": "ae9b0c641d024167285e3abc9f2642c09064ca31a178a68216b7e1c423a59f9c"
+    },
+    {
+      "file": "backend/services/pricing.py",
+      "sha256": "653f7cc9bcb93b720ec245405e015b44fefd6e82c4f70fcd0ff42bf3756a14de"
+    },
+    {
+      "file": "backend/services/email_service.py",
+      "sha256": "b84b99315af55eb80d512e4f30244327949fb8b3955ed2c3fddd183b0e8b6717"
+    },
+    {
+      "file": "backend/services/firestore_service.py",
+      "sha256": "7a9ca21b3a0c2c8f0ecf91e91990b1588c304c7c31004b9d06880037af71c5be"
+    },
+    {
+      "file": "backend/services/karaokenerds_service.py",
+      "sha256": "baf7886e9a8d6204ad40abfb2380f106c85d45cad05da9d775579a80de899959"
+    },
+    {
+      "file": "backend/services/template_service.py",
+      "sha256": "cea33bdb4206ef1532598aad02b955f81bb8eb8763fba6500169713e3ea7d0cc"
+    },
+    {
+      "file": "backend/services/local_encoding_service.py",
+      "sha256": "5363d9954592c49783d3ba0d46f08e020ff31a372c320927fd3520d97426ae93"
+    },
+    {
+      "file": "backend/services/ip_geolocation_service.py",
+      "sha256": "6a72aa26c4f1013ec4168c982f9673910a682a232e2d9e34e2d49a945877d13a"
+    },
+    {
+      "file": "backend/services/push_notification_service.py",
+      "sha256": "8fe856fa4347097722d4d8551a34fdeca7a8f41da9a2c3c688c9f1e1be03044b"
+    },
+    {
+      "file": "backend/services/job_manager.py",
+      "sha256": "764ba91b6860ee965260f9c8e0b700f91d28fba45db33403c16168e7ee6e109c"
+    },
+    {
+      "file": "backend/services/custom_lyrics_service.py",
+      "sha256": "46d50f372c90c7b4bdc770b1967456b9dd451c3d3217e467bafcf72c1ca4b241"
+    },
+    {
+      "file": "backend/services/gdrive_service.py",
+      "sha256": "fdf742fedbb00af1d836ac2b34c60621d34fb66d5195ef6d14e2fb1820c0debb"
+    },
+    {
+      "file": "backend/services/youtube_upload_service.py",
+      "sha256": "7efa385b12d068a63f23be5588130b93abe6f3bca6d800472b4167fd2b5837a8"
+    },
+    {
+      "file": "backend/services/visibility_change_service.py",
+      "sha256": "66acd53a2476d5120a62a6ef978c7a634174cfe38c069907dd9d75edd64d9b66"
+    },
+    {
+      "file": "backend/services/tenant_service.py",
+      "sha256": "0251b969c270c3eae9c461106f0ede3967b529a1cb39c0a7ddf33de6a0d9306c"
+    },
+    {
+      "file": "backend/services/job_health_service.py",
+      "sha256": "1d5478247dddde80e9f9cf19ed0ac6a2fc682e2e9c2228b65874ff0cc30603ff"
+    },
+    {
+      "file": "backend/services/youtube_quota_service.py",
+      "sha256": "a8465e330293f4e2d067de20756f05eaa8b0f998ea9a5ca6ef33f40cdbcd4802"
+    },
+    {
+      "file": "backend/services/audio_editing_service.py",
+      "sha256": "7a1650e0a8cc82d02c30633d506e04085a2ae54e23aa5d169ff94f8c995c663d"
+    },
+    {
+      "file": "backend/services/stripe_admin_service.py",
+      "sha256": "6ab9dcf8da5cf24bf0893f1de5fd5c721ca4d13aefac98b4c32f42b7c166f460"
+    },
+    {
+      "file": "backend/services/storage_service.py",
+      "sha256": "59c1aad383c5cca990486b0f40655aa5609d73c6c5fff88e09c614599c721efc"
+    },
+    {
+      "file": "backend/services/gdrive_validator_client.py",
+      "sha256": "54dfdf144ca2f3d2913cb7bb19016366634e517daece31c4c598605835e377fe"
+    },
+    {
+      "file": "backend/services/langfuse_preloader.py",
+      "sha256": "6e372758300f51f0e50320480cde88f334591a39253ea698ad43c0a8a69084cb"
+    },
+    {
+      "file": "backend/services/discord_service.py",
+      "sha256": "2e711ab0e81a49196679b0cab154f6c8a09d58d0e6b24513a0fde8db03e676eb"
+    },
+    {
+      "file": "backend/services/nltk_preloader.py",
+      "sha256": "4d9160850ae90d38ba08e716feb9232f5e5297375136f3e6addcbaf747ead21c"
+    },
+    {
+      "file": "backend/services/youtube_upload_queue_service.py",
+      "sha256": "9e00a259466c363d114915509b6be6277dfe41a054efc855eaa99eef48c5c050"
+    },
+    {
+      "file": "backend/services/audio_search_service.py",
+      "sha256": "0a1fc2876d5e7827740105306a24fed6cc0986024bbd01074c2536f68d0def2b"
+    },
+    {
+      "file": "backend/services/tracing.py",
+      "sha256": "30da4934c9923b0fbd4d195bddd264ee903c2539928c01478fd6d2bb233970e6"
+    },
+    {
+      "file": "backend/services/youtube_download_service.py",
+      "sha256": "3b15520d30a963e421c8eecd6467d6e9f29af865a10990ea9c46a5acefab2975"
+    },
+    {
+      "file": "backend/services/audio_transcoding_service.py",
+      "sha256": "52468b20998d964038f934faf0a9548dc85de1c2fdb2b224b34ff293aa7f4ad7"
+    },
+    {
+      "file": "backend/services/job_defaults_service.py",
+      "sha256": "b90df3684c69816eb6c3dc416cd846758fcea1fa80f41446eebb8801fddf7bff"
+    },
+    {
+      "file": "backend/services/theme_service.py",
+      "sha256": "2f814da45a894df116bfbc6b365e8e447d6eed3b3bb7761668da110e07563db4"
+    },
+    {
+      "file": "backend/services/dropbox_service.py",
+      "sha256": "7d88716297189acc094b4b909d3883fadf9d4698aa8b5ca0262abbcfb5511424"
+    },
+    {
+      "file": "backend/services/disposable_domain_sync_service.py",
+      "sha256": "cd876a081d154eac50222dddc12689fe5cae4398b7f9c5078d6eda77640ac7c9"
+    },
+    {
+      "file": "backend/services/referral_service.py",
+      "sha256": "938b949313c1f46a38955bf067871794435c509bfe13125910e28c31ceed15e9"
+    },
+    {
+      "file": "backend/services/flacfetch_client.py",
+      "sha256": "c1d922fb5fb69741f122e6969eaf58390be14a9af208f3464b83ed22e6dea5a0"
+    },
+    {
+      "file": "backend/services/catalog_proxy_service.py",
+      "sha256": "020b02eebc532a42831bb052dd8bdac0e1488683182077e278622a4a7ebc4eeb"
+    },
+    {
+      "file": "backend/services/stripe_service.py",
+      "sha256": "f3efeedbe05b0c5ab2def16dc63b56c1c4094db5c91904c27b0667f22f787cda"
+    },
+    {
+      "file": "backend/services/job_logging.py",
+      "sha256": "b6178290097031bab2a806eeeef082469551b1c688a646a6dd4ac2b3fe188b58"
+    },
+    {
+      "file": "backend/services/lyrics_cache_service.py",
+      "sha256": "e7710866e0ece6320aafa4223a120a2631369b1d49775ff1d79fee01e2e77380"
+    },
+    {
+      "file": "backend/services/auth_service.py",
+      "sha256": "8950bafd9eb23cbda845d47a4650c0911dd64c9af9509bf66a05b6c0bcdf1444"
+    },
+    {
+      "file": "backend/services/brand_code_service.py",
+      "sha256": "e3526c9b055f8781a6d30a150a472f157799553afa1b00197860e9f5fcb64c1d"
+    },
+    {
+      "file": "backend/services/local_preview_encoding_service.py",
+      "sha256": "58bb89b88c7e907eaedf981c627be881fe06b7b884a242f621d7f196b918e69a"
+    },
+    {
+      "file": "backend/services/structured_logging.py",
+      "sha256": "b56a4bf088904b17e81024e98deb8ca3c6a00217590b18c7f830fd9b66ac5ad2"
+    },
+    {
+      "file": "backend/services/youtube_service.py",
+      "sha256": "2f68ea716930eaa21a2a1e3011f5fcf789876935349b9aad8085fa4cf8baba24"
+    },
+    {
+      "file": "backend/services/flyer_service.py",
+      "sha256": "c05b1254949950f714c5c28cbfbcb533c00c9f79ffc7cb7b233556af4eaebb83"
+    },
+    {
+      "file": "backend/services/duration_reconciliation.py",
+      "sha256": "96bd4c3c07e6f04ccd62321a6ac2d79cfcc2098cae6eff270620ab4524d31e81"
+    },
+    {
+      "file": "backend/services/rclone_service.py",
+      "sha256": "43ac1102394188c321f4505b6c5469e121cad658ce40179df73509689800ba15"
+    },
+    {
+      "file": "backend/services/worker_service.py",
+      "sha256": "2aa1abdd24a8228d3588d4f3d2714ff6de3e4ce6b552c9692b073663eb5a252e"
+    },
+    {
+      "file": "backend/services/user_service.py",
+      "sha256": "dca84a570f11da2ddddd5499ff08b19c3ee5130f69312c375f9ed8aec5236f3c"
+    },
+    {
+      "file": "backend/services/metrics.py",
+      "sha256": "86511e2c6e23391d62fd06d668d42d868928f424a97be667fcb1c9da1b8415e6"
+    },
+    {
+      "file": "backend/services/packaging_service.py",
+      "sha256": "66ea06226011f8d35140b3b6c91c23e149d588b262f9c09f05fd76da1d397575"
+    },
+    {
+      "file": "backend/services/encoding_errors.py",
+      "sha256": "34bcb41572030f0d12612b4313c989e0f119a07d30ae70b9bc138dcf15fa751d"
+    },
+    {
+      "file": "backend/services/job_notification_service.py",
+      "sha256": "05c543c3307291c767099cb42bfb12b49741364d1d3ce5e86f07fd505fa7ad53"
+    },
+    {
+      "file": "backend/services/credential_manager.py",
+      "sha256": "e745afe97a2e96f3435bde76643a7e0ede1b8f589a379aa608e87fc88d24d8de"
+    },
+    {
+      "file": "backend/services/email_validation_service.py",
+      "sha256": "c438312d39246cf88ac7986f2af858d1e0bfac12b80d2de827e6f82a00e01ec3"
+    },
+    {
+      "file": "backend/services/timing_sanitizer.py",
+      "sha256": "3f438fe823b288e79037a5a2a9b472659df98bd4f02038818e4ab7d99f352274"
+    },
+    {
+      "file": "backend/services/audio_analysis_service.py",
+      "sha256": "e79f744c9dae1a081c5a7afcd887c1057fe159fccb1bb68cc77424d42a0ed92e"
+    },
+    {
+      "file": "backend/tests/test_private_tracks.py",
+      "sha256": "0130f94bd14bced33b7ba8f0bc33a0231119ee557230ef1862d13581702f7d67"
+    },
+    {
+      "file": "backend/tests/test_search_lyrics.py",
+      "sha256": "efbb87ef1a04cd3196be9a03956cef043b417790a9a94b95b64f0bf9dfe5124e"
+    },
+    {
+      "file": "backend/tests/test_job_creation_regression.py",
+      "sha256": "bdd54fbb16d6974b02a005a8cdd20f2023dd52082ec6946862637fe83fdaad2e"
+    },
+    {
+      "file": "backend/tests/test_modal_gcp_migration.py",
+      "sha256": "55eaa3bb5bbc1405503cca573b7c03c734bb80fd17ee1fcdaf03895647eeeaa4"
+    },
+    {
+      "file": "backend/tests/test_api_routes.py",
+      "sha256": "5ab083c32710da6f0195ea401a7e9575f91c2f2eeacf8b111f710d53f23e1a05"
+    },
+    {
+      "file": "backend/tests/test_stripe_admin_service.py",
+      "sha256": "2effdd0a0d9018269e5e10d3546b6646fe324ae66e01d6ac3fc13b8e88e0d812"
+    },
+    {
+      "file": "backend/tests/test_youtube_service.py",
+      "sha256": "1cf9b71d425cbbdaca73246905fb9f53ab7330fd65c19f5949ed2f3a828dca92"
+    },
+    {
+      "file": "backend/tests/test_email_validation_integration.py",
+      "sha256": "429bb4e2198e4cc99d2ae35c5879a7b6720f04a7a85e93e1b4dd14b7e2f1420b"
+    },
+    {
+      "file": "backend/tests/test_admin_email_endpoints.py",
+      "sha256": "0b598e5f72b83fefd0a9259af19487e20b4c9d427b86aab9ace8b4d3348a47c8"
+    },
+    {
+      "file": "backend/tests/test_style_upload.py",
+      "sha256": "549335edb1f996258326d62a67a0f2e78584f58e1ba6ac31287f1db42017b1b9"
+    },
+    {
+      "file": "backend/tests/test_workers.py",
+      "sha256": "247a878882bb0a9c8caf3b8706af119ab43a718e814a5c43a65c1cdcbd516a4b"
+    },
+    {
+      "file": "backend/tests/test_change_visibility.py",
+      "sha256": "d35d2833486b96a419bdbcf2c7005b19ade27f2aa4b8c1eb2fe82742a8149766"
+    },
+    {
+      "file": "backend/tests/test_tenant_api.py",
+      "sha256": "3f8dfde5660695d2485fb85871b93de9b2035b41e881c8f631c506ea20293667"
+    },
+    {
+      "file": "backend/tests/test_audio_download_worker.py",
+      "sha256": "51d80ff9e46df9ceaf5009336af1af1bd00df08b4f0f7e18d4e394391163b726"
+    },
+    {
+      "file": "backend/tests/test_job_health_service.py",
+      "sha256": "18f2fd57ae4094a45d5634536b5a715186a7edefb21a84fac56452eab7fa8f4f"
+    },
+    {
+      "file": "backend/tests/__init__.py",
+      "sha256": "8d38c42cca88ce98071bd75c5f0c24b334c0002e167fe73ddc2e83d64fada198"
+    },
+    {
+      "file": "backend/tests/test_emulator_integration.py",
+      "sha256": "9b8b5e1a728b04a40d7bd51d162d3ed2247fba79e8b56b34ed55a049dfdab6ec"
+    },
+    {
+      "file": "backend/tests/test_email_service.py",
+      "sha256": "b2e984de8d7dc142bc5eac1ede83a00be5c02f4112875a6dc9a8d9d0f3ae820f"
+    },
+    {
+      "file": "backend/tests/test_main.py",
+      "sha256": "50333b3ce004ec88df24f47db859d8a554c8fe92039643d02f252ba2b3426872"
+    },
+    {
+      "file": "backend/tests/test_referral_routes.py",
+      "sha256": "c7db0d21fdf394af120c4e23c5cf569fdf1a67452b970672890b1723702751d5"
+    },
+    {
+      "file": "backend/tests/test_anti_abuse_investigation.py",
+      "sha256": "b377c7576d3de0f8e8c2f2d7b2b78609fc03088a7ac4d8908601a5402a6bd597"
+    },
+    {
+      "file": "backend/tests/test_internal_api.py",
+      "sha256": "a8c1920c2918779398fd9f39bd0bb5d318ea267d49b5a41c68a4a7481a558a3c"
+    },
+    {
+      "file": "backend/tests/test_resend_magic_link.py",
+      "sha256": "cefa1ab9b73c9ce9d80fb4015ac532669ee156212e6ca91779d9f1654fca0fc7"
+    },
+    {
+      "file": "backend/tests/test_email_review_methods.py",
+      "sha256": "42bdfadc08016cbe1493a579bc1df93ef6f88a26475d721288031bf987dce94c"
+    },
+    {
+      "file": "backend/tests/test_impersonation.py",
+      "sha256": "d5784b658214b8c6b2f665f3235cce7c06532b37860e6d44b2ae71415175ca15"
+    },
+    {
+      "file": "backend/tests/test_youtube_download_service.py",
+      "sha256": "8e05156503b567ecac867a3ba93659ac4482d031bed35f132cb78f0cd2e4cd47"
+    },
+    {
+      "file": "backend/tests/test_encoding_worker_manager.py",
+      "sha256": "637f24c460dc201038090456aca762990aa12a7a7c67284576394e133221041c"
+    },
+    {
+      "file": "backend/tests/test_style_upload_endpoints.py",
+      "sha256": "6536d8b80b39c925a93c0454cc83065d12249f202ed1895cccc6ec89bc0c0ed3"
+    },
+    {
+      "file": "backend/tests/test_local_preview_encoding_service.py",
+      "sha256": "570c697008c37586956ae4acac9eb4f54e7be5559165b2ec5dec3c06a057a496"
+    },
+    {
+      "file": "backend/tests/requirements.txt",
+      "sha256": "d79dbabc3cb7f41d598c9e54459b688831a78efc2ec620fd74dae338b77afa00"
+    },
+    {
+      "file": "backend/tests/test_spacy_preloader.py",
+      "sha256": "b96a64ace3d438e716d7e7d60a528c2958571c6937d055eae77ee4407e63a5dd"
+    },
+    {
+      "file": "backend/tests/test_admin_job_reset.py",
+      "sha256": "7ba8a01973c99360c34ad6864816560980d2e19912b591f04a466af2c97cd520"
+    },
+    {
+      "file": "backend/tests/test_admin_delete_outputs.py",
+      "sha256": "6d6d8b8cbd1d981fdc113f921a5f0481628d1fbc236d5be15ef7ee7752c0de4d"
+    },
+    {
+      "file": "backend/tests/test_made_for_you.py",
+      "sha256": "7d9f58fcec71a789d8bbc0d344f21244f968d168d98964b18dd4c287bed04ce1"
+    },
+    {
+      "file": "backend/tests/test_gce_encoding_worker.py",
+      "sha256": "f676b4f01a523432e9d99229ca010d26feb84de650ac184b851430217bc0ecd7"
+    },
+    {
+      "file": "backend/tests/test_audio_processor_robustness.py",
+      "sha256": "6a11f80ac969cbe5e68d057ec00bf6ccf0acf87a017855b82149a8da4b9fca60"
+    },
+    {
+      "file": "backend/tests/test_credit_enforcement.py",
+      "sha256": "3e91a7515806a8b44d2a32f9a624e5d4881b90fe9636b6538e25df90850a830d"
+    },
+    {
+      "file": "backend/tests/test_workers_extended.py",
+      "sha256": "b85ce73b8436bff1fbc637e37b97985d78d2ef61278705cd45c4fd62c86e07c3"
+    },
+    {
+      "file": "backend/tests/test_i18n.py",
+      "sha256": "a72e31d6c1eb7e9bc2c6701782c04cb6f1647000bbad4cf19589c84401a0be87"
+    },
+    {
+      "file": "backend/tests/test_worker_logging.py",
+      "sha256": "0ea77f78dc7e2e0626a2d70833202ee46aa624638102e8ffe67ad6a732622c69"
+    },
+    {
+      "file": "backend/tests/test_stale_duration_confirm.py",
+      "sha256": "1edef6a19160a72cd44d429aba411526df816eacaa5c898c4e7989f101715143"
+    },
+    {
+      "file": "backend/tests/test_job_manager.py",
+      "sha256": "dda174de57efd91be4816308b27be5bedc339231c5d2578133444ad889478eed"
+    },
+    {
+      "file": "backend/tests/test_unicode_sanitization.py",
+      "sha256": "704239806a7b3b5bf0013691ced77db9c0632ab70f22a3d4068e411eff056706"
+    },
+    {
+      "file": "backend/tests/test_services.py",
+      "sha256": "c8c234ba3af22e07329b1943225f89bb248279ad90470e6f424ac49f0f2de006"
+    },
+    {
+      "file": "backend/tests/test_config_extended.py",
+      "sha256": "53697dfb0176f0f9929659915b9ccda9108da186c1977362c5bd92ae67c650e0"
+    },
+    {
+      "file": "backend/tests/test_routes_review.py",
+      "sha256": "f5b172bd47373916809341f74f3313f0e7013e8465feaa8e065183ff893abd8d"
+    },
+    {
+      "file": "backend/tests/test_disposable_domain_sync_service.py",
+      "sha256": "59a6f6548e1107acaaea597922b7c0354a6aa19a89c8bb2f2559dca5ad950667"
+    },
+    {
+      "file": "backend/tests/test_review_sessions.py",
+      "sha256": "a10bf7c242bfd06570f8fa8c097cb6fc8c193c231e0d5e7566be832a26f80bd4"
+    },
+    {
+      "file": "backend/tests/test_referral_models.py",
+      "sha256": "786c3507d754711f2349597de66465a8bb47dc348cb5d47ee25f41ef05923632"
+    },
+    {
+      "file": "backend/tests/test_jobs_api.py",
+      "sha256": "e10f0bb185905fdedf339e1dbb10a14c302fc1dcf31bf74b5265d4622539303a"
+    },
+    {
+      "file": "backend/tests/test_tenant_job_defaults.py",
+      "sha256": "bee8583fb65e92ad6f0b195d36a4524beef389c5c0c37e1481e78dc351699e90"
+    },
+    {
+      "file": "backend/tests/test_stale_review_processor.py",
+      "sha256": "9a31947b933899e49d8ffdeb13de683529dbdb34baaeae8a9f5456abb632dc21"
+    },
+    {
+      "file": "backend/tests/test_custom_lyrics_service.py",
+      "sha256": "06e01ca375536f69d813d46bc5858fdae909011bc9c412b3ec032542464e9b21"
+    },
+    {
+      "file": "backend/tests/test_gdrive_validation_delay.py",
+      "sha256": "168cc5f974328971dc5b2638e1a17a5bd6767bb849db50e9c061eb15bf947fc5"
+    },
+    {
+      "file": "backend/tests/test_job_notification_service.py",
+      "sha256": "f03c3ab659a2b363445580ac7c1c484553c5ac0595ded2fbf426da073fa1147a"
+    },
+    {
+      "file": "backend/tests/test_admin_feedback.py",
+      "sha256": "355d23c70328b1d523513bdf17841cbfc24ecab373bbcf277b086e31838996af"
+    },
+    {
+      "file": "backend/tests/test_stripe_service.py",
+      "sha256": "29cca6b137887ed4a37b7b90c75a998067b9ec3365b0f6e664267b391e8b4e6b"
+    },
+    {
+      "file": "backend/tests/test_youtube_upload_queue_service.py",
+      "sha256": "03e87d81b702be7cacf679b99c0b17babe81a43e2ab7dd2f899cd4d1b0275817"
+    },
+    {
+      "file": "backend/tests/test_auth_firestore.py",
+      "sha256": "fd46e380085381c14a3096968c56d85be2b5260e059bacfb4abc37ef96a6e844"
+    },
+    {
+      "file": "backend/tests/test_audio_edit_service.py",
+      "sha256": "71197d2b07927f0b2524f7f4e02f2854851b8ba507966704bd65fd6c53e2379e"
+    },
+    {
+      "file": "backend/tests/test_routes_jobs.py",
+      "sha256": "e003790063e31774bd5586a4163dd5207d907b4378befa994601752f538c54a8"
+    },
+    {
+      "file": "backend/tests/test_retry_pending_render_jobs.py",
+      "sha256": "2c9cad8af684427ee54b26d83eb0b1e417decacc5b8f74a0893ebbed8171ff71"
+    },
+    {
+      "file": "backend/tests/test_system_status_endpoint.py",
+      "sha256": "62ae8a1e4f0e50da4a1438853e94448ec5b34b0561ddb5b7ce0ef9d828515242"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "sha256": "16b755993d5552e1442f9ea8d521a212353aae750d3dab555e38de1332f808b2"
+    },
+    {
+      "file": "backend/tests/test_credential_manager.py",
+      "sha256": "65355c52269b8f7d5a310e38f614b4cb65d393fad035398a512776ad86b6349c"
+    },
+    {
+      "file": "backend/tests/test_encoding_service_throttle.py",
+      "sha256": "c8572aa0a740c635cab6c4499f4ae7369a9cdae06b40c885b702244a07f48894"
+    },
+    {
+      "file": "backend/tests/test_audio_worker_download.py",
+      "sha256": "93762a138f8f5a30e8ade60583498e7951aa7a171e688dd5be8b79d3e05a4528"
+    },
+    {
+      "file": "backend/tests/test_audio_services.py",
+      "sha256": "98e175e62ec832d8ccde657e04d1b4401a0cc56e7c70d3ef88413ac246b5a634"
+    },
+    {
+      "file": "backend/tests/test_models.py",
+      "sha256": "0c2669f452e985dc787c4a7924a5a5a622843682aa0873191879ccebd7d11e35"
+    },
+    {
+      "file": "backend/tests/test_email_validation_service.py",
+      "sha256": "d4d6730bbc52274fe83cf9d8bc58d1ba8310a2b282550f16f92b817208fa93d4"
+    },
+    {
+      "file": "backend/tests/test_tenant_service.py",
+      "sha256": "dfd6cbd41d29a1ad4bcb11c3c0575081256ef9027deaba5eece71cfc8b42d597"
+    },
+    {
+      "file": "backend/tests/test_local_encoding_service.py",
+      "sha256": "f64e9d8eee484fb7787038ea9dd706cb048135a7be9fd0019542b8adc40baf17"
+    },
+    {
+      "file": "backend/tests/test_audio_edit_routes.py",
+      "sha256": "eb5c61ad4f0807496459e3acb1a448440fa7de7c4f5d6ce72b0259574e11bae6"
+    },
+    {
+      "file": "backend/tests/test_youtube_upload_service.py",
+      "sha256": "a39f035d858b3ada7c9e66a8c0efd41dd384ad508397c6311c952023ec6fc8cb"
+    },
+    {
+      "file": "backend/tests/test_encoding_worker_routes.py",
+      "sha256": "4abc311e9e3816dec3a9bb2241669f73563f2455f04fd07955e60da96636e2a4"
+    },
+    {
+      "file": "backend/tests/test_validate.py",
+      "sha256": "1f7c681242a45b84bcb44098609f6c4da4ff9795bb861bcea01733b1f18e1dd4"
+    },
+    {
+      "file": "backend/tests/test_observability.py",
+      "sha256": "4ff2956d57bbd52e99217e3d028b56f66b77701ea0c5ab4d2f3714a1ccdd9177"
+    },
+    {
+      "file": "backend/tests/test_audioshake_retry.py",
+      "sha256": "c6fe09b0acadc6b4289d7007c2f227781ffd1ae5e7e59a8088b02179999fcdb9"
+    },
+    {
+      "file": "backend/tests/test_upload_api.py",
+      "sha256": "a165cfba738dde9493127137a04f6f21093adc60ba94a3394604e668a290b61b"
+    },
+    {
+      "file": "backend/tests/test_dropbox_service.py",
+      "sha256": "f7533bcecd2ffa09f10270f0059ca2b8bc30291b9fcb328e367fe90c60006027"
+    },
+    {
+      "file": "backend/tests/test_catalog_routes.py",
+      "sha256": "f8e580cfce0cfe8725f86910c8925495df9c977f37813065bbc7c60963f07449"
+    },
+    {
+      "file": "backend/tests/test_cdg_countdown.py",
+      "sha256": "fa5723caa9a24b27b59bd4b6cbeae862a6542bca319a4adbf6eedcc88af62a2c"
+    },
+    {
+      "file": "backend/tests/test_admin_job_update.py",
+      "sha256": "d7d3456b3064f9f53cbeb28a3a8255f5cee902fb2435c0218a1a667501593489"
+    },
+    {
+      "file": "backend/tests/test_audio_transcoding_service.py",
+      "sha256": "fc0059e0e4ef698cdfaf68b44e476857aa580c7f78f515834da6a75abcb8fc00"
+    },
+    {
+      "file": "backend/tests/test_brand_code_service.py",
+      "sha256": "4fd7c7fad9e44c8d544ae6cc1b6716c5ebf1d6ed1e8644172b94968e91486a56"
+    },
+    {
+      "file": "backend/tests/test_instrumental_api.py",
+      "sha256": "d6b739ac9f72418c2046abcc54e6761a9e5f5c8742ccb2beb9b390cfb912459a"
+    },
+    {
+      "file": "backend/tests/test_push_routes.py",
+      "sha256": "8f3fcbcb6c40224c8896a9469b6f83229f322437c4df3ee5e6e82f34fd8f90e2"
+    },
+    {
+      "file": "backend/tests/test_processing_metadata.py",
+      "sha256": "91c255aa4e543c143560c405b6fa029af2b2a86adfad3aed65e2a873800b987f"
+    },
+    {
+      "file": "backend/tests/test_storage_service.py",
+      "sha256": "462dadd521932e9d65469ecd7a660b26edcc332b9db293da57ea1672c6e461df"
+    },
+    {
+      "file": "backend/tests/test_push_notification_service.py",
+      "sha256": "66ef905e5be6c69848bec7542b36376ef6f55337aa84480393e5da0f7890170e"
+    },
+    {
+      "file": "backend/tests/test_admin_audio_edit_reviews.py",
+      "sha256": "6ffe2d980c770ed3f734efea2c4c2310a0cbaae81124f1574328785ce614c9c0"
+    },
+    {
+      "file": "backend/tests/test_anti_abuse.py",
+      "sha256": "4e5fa35d6cc4eb62c1119a1f212eb08c93ad5dc225c08c0d3698525467af8d9b"
+    },
+    {
+      "file": "backend/tests/test_countdown_state_contract.py",
+      "sha256": "8cb3724ba6739ce602c3108aebf1d4cf1601840dbb18a9e0330da29252c3b333"
+    },
+    {
+      "file": "backend/tests/test_credit_evaluation.py",
+      "sha256": "a4f2b4f683b667aab84854749ddb03f75b8a634f34ca31c57ac49cdaa4c83716"
+    },
+    {
+      "file": "backend/tests/test_encoding_worker_persistence.py",
+      "sha256": "282930337a793abd1aae4f4bb8326ec216d65d5d81ce1f87ea9899efabf07527"
+    },
+    {
+      "file": "backend/tests/test_flyer_service.py",
+      "sha256": "f97541f0e32998440c040b526adce689cb7bcfd88122ac5e4f0018cddf58300e"
+    },
+    {
+      "file": "backend/tests/test_referral_service.py",
+      "sha256": "dc4cb74cd39bf49d7d667048b50f61472db9bf8340cb5924c4c14a837c466ad5"
+    },
+    {
+      "file": "backend/tests/test_packaging_service.py",
+      "sha256": "6efeac8302c91ca74d61fdafc40f5dd100ea52f6a75e92d672b8f2a3f26b079a"
+    },
+    {
+      "file": "backend/tests/test_api_integration.py",
+      "sha256": "a6ce1d1685baf4d08a2405af3d2af8d747c420b3f17d034c13f6262cf74dab1a"
+    },
+    {
+      "file": "backend/tests/test_encoding_service.py",
+      "sha256": "5c5eba1d92474127fb9fffe1ba3456bfd78578c5a5fa04328d68867de2ab40cf"
+    },
+    {
+      "file": "backend/tests/test_custom_instrumental_route.py",
+      "sha256": "666f978e346c2eb24fc4eeb728e6ab8b03332e681fd04a1eec53601c8101dd19"
+    },
+    {
+      "file": "backend/tests/test_render_video_worker_integration.py",
+      "sha256": "5cc0b5bf2582c22512a6f661cec9daa0c0739601dda8be4940f286a391747d88"
+    },
+    {
+      "file": "backend/tests/test_auth_oidc.py",
+      "sha256": "853ae0cc03166039c8205c5aabdc2059f86f2892a83bfe537eb84970f55679e0"
+    },
+    {
+      "file": "backend/tests/test_audio_editing_service.py",
+      "sha256": "c17b3cd8f45ac454088e2d023b578a2980f6b241d2e3f54b2b86819df8fc08b1"
+    },
+    {
+      "file": "backend/tests/test_worker_registry.py",
+      "sha256": "d117cb60f1657be31df9af33cf0c12dd42ff254749aad95a19a9bef353fe4911"
+    },
+    {
+      "file": "backend/tests/test_admin_payment_endpoints.py",
+      "sha256": "185dc949d5a8452ec37b3ed5421018f4cea4edea0e1efc10ffbdc036979773df"
+    },
+    {
+      "file": "backend/tests/test_distribution_services.py",
+      "sha256": "7b4cad146eb07623460c426b19625d909bfdd3e57448d024edc515529749dc71"
+    },
+    {
+      "file": "backend/tests/test_combined_review_flow.py",
+      "sha256": "f0f2ec5d6574be6cb336409e482db3d2b7b771ff3a9502a93bdbbacd734769a4"
+    },
+    {
+      "file": "backend/tests/test_select_overrides.py",
+      "sha256": "81ab4cfd34ff33a32ee58ab20c42e881ae387bdca0c2584717992aef0551174e"
+    },
+    {
+      "file": "backend/tests/test_karaokenerds_service.py",
+      "sha256": "215c3c82ef7962fcb0c05de93d78a82d1a1c347e992f57d5aa4772e8259a62a8"
+    },
+    {
+      "file": "backend/tests/test_video_worker_orchestrator.py",
+      "sha256": "a1f6afb373e5f12f39f32314187517c73982454f4e26f31e21bd7a98024ace89"
+    },
+    {
+      "file": "backend/tests/test_template_service.py",
+      "sha256": "04a51143533e8575e074197d2ea84f40a7e922d58e6034414add72e455d0cda3"
+    },
+    {
+      "file": "backend/tests/test_edit_completed_track.py",
+      "sha256": "8a0e1364d868eee9f4db2d83d6afc5b7cd57dc39e00984cc66814282e4202b7f"
+    },
+    {
+      "file": "backend/tests/test_theme_service.py",
+      "sha256": "7fc347ff2301eedff9d69b7bd6eed988e2d231f0f9cce9526daecc11ddc3669e"
+    },
+    {
+      "file": "backend/tests/test_tenant_middleware.py",
+      "sha256": "d167e589e002c53d5cfe4f82dbec90e6c6a9ff19bacfac37a77cacd3d07c88c0"
+    },
+    {
+      "file": "backend/tests/test_admin_edit_reviews.py",
+      "sha256": "7acc31547072776536055f1aa5807ca47c345f9cdb7da544784d6be25e69fe8f"
+    },
+    {
+      "file": "backend/tests/test_audio_analysis_service.py",
+      "sha256": "0d9da7f71b420a3967c9d1c0bd5f1d0dd0f40c78c1d6da6213984359d34bb871"
+    },
+    {
+      "file": "backend/tests/test_worker_log_subcollection.py",
+      "sha256": "587f94e6efcc02d8d0cb6f734a641f6c1b96bba2b2b16b7f72189578b832a65e"
+    },
+    {
+      "file": "backend/tests/test_render_video_worker_capacity.py",
+      "sha256": "ad92920e95338820826b53931015f58849705b03af2644c6a11a8ee719f102f9"
+    },
+    {
+      "file": "backend/tests/test_ip_geolocation.py",
+      "sha256": "bc70342027773404042657b0e61af16e71c0b5d407c6553d697e10f08f616831"
+    },
+    {
+      "file": "backend/tests/test_tenant_models.py",
+      "sha256": "370373d7dedfe483ee84d53c7f4776386053784ef2ecada8ba51df389468d444"
+    },
+    {
+      "file": "backend/tests/test_flacfetch_client.py",
+      "sha256": "9a3d1072baef10356a4678b3615af2afa97cb1ebbd6116e0cec1bb83ba80ffd0"
+    },
+    {
+      "file": "backend/tests/test_admin_job_files.py",
+      "sha256": "2d7795d3c6b85ee6a2a4cf90145549284d367bcdccba3f89ae3b423e5804c6e3"
+    },
+    {
+      "file": "backend/tests/test_dependencies.py",
+      "sha256": "91688e4043105853c86c033c14431823ddb59f774b390149ec75f2447c24632a"
+    },
+    {
+      "file": "backend/tests/test_youtube_quota_service.py",
+      "sha256": "938ded1a038ac8567af5a802700f89933e64ef2e230bffcda44df288ba9f07a1"
+    },
+    {
+      "file": "backend/tests/test_render_video_worker_shutdown.py",
+      "sha256": "12cab40941228bd8a44f87cfce6d3b01ce972cf37b90bc2843d5e620a8049adb"
+    },
+    {
+      "file": "backend/tests/test_discord_service.py",
+      "sha256": "394e665738ee905b4977f1f97bf1f126a4ac7fbf01d13acd7e3c61c32a5b577e"
+    },
+    {
+      "file": "backend/tests/test_requests.py",
+      "sha256": "0c8d881baee11e4dab86ecd47f3fd034908b453cb53593cbb2749d65b21f3c0f"
+    },
+    {
+      "file": "backend/tests/test_audio_edit_sessions.py",
+      "sha256": "70185de41d003adf1332951b8a4a310dc9d1621dfda3bd1ded53332fcbd1e070"
+    },
+    {
+      "file": "backend/tests/test_tenant_separation.py",
+      "sha256": "ed6159ea40d1d9a4c977f910c57a912e4dd33ba77e75c17ac83408356530eac4"
+    },
+    {
+      "file": "backend/tests/test_services_extended.py",
+      "sha256": "70171a122733e16741a3959907bec0a06653c1600e0ba5b83ac9694fa566148f"
+    },
+    {
+      "file": "backend/tests/test_revoke_session.py",
+      "sha256": "9378d21ed0fbe21d353f36e94c21953fa8d4afa87e8d2a4364e7df7bc2bc7d83"
+    },
+    {
+      "file": "backend/tests/test_cleanup_distribution.py",
+      "sha256": "8eca1a0c5e7cc8780a359bfd9af761ff09ad9df289f45c410b8ecbfa885dbbf1"
+    },
+    {
+      "file": "backend/tests/test_youtube_queue_processor.py",
+      "sha256": "45e73f45fe64d8a3bf67cc3f77fac2b64e936cd16e613dcc8dd69a4c8a40038d"
+    },
+    {
+      "file": "backend/tests/test_gdrive_service.py",
+      "sha256": "7037dea45bf1eb805e21c833e7a278e3004d0db0a7a3245d66386d89f653408d"
+    },
+    {
+      "file": "backend/tests/test_audio_search.py",
+      "sha256": "e51d088153a7f795cbaebb7074428d7c71e1f4f730b96839a8dc3996f64eca23"
+    },
+    {
+      "file": "backend/tests/test_review_annotations.py",
+      "sha256": "1abbe95e5a938d93247a683eb33874c97a97f4b5a869fb24027a05308a35eb11"
+    },
+    {
+      "file": "backend/tests/test_encoding_countdown.py",
+      "sha256": "fe43e160dd36ac1688932525cc084025976e0ab4b6d75e1ddbd45507baf52810"
+    },
+    {
+      "file": "backend/tests/test_job_manager_notifications.py",
+      "sha256": "5a5cd75f14c29871c2ac3e175aeda3d9f0d838394718a4e1390a5941eca13d73"
+    },
+    {
+      "file": "backend/tests/test_file_upload.py",
+      "sha256": "09743d8cdd58f9f8c957d29256fcfdd16cdcc92c8a3ec34f49ab2b42a067fa06"
+    },
+    {
+      "file": "backend/tests/test_internal_test_webhook.py",
+      "sha256": "90f31a7180f859337f192ed56058a494f1934afee77e1c56b05299ba9a64d6da"
+    },
+    {
+      "file": "backend/tests/test_standalone_search.py",
+      "sha256": "d193a95e4c750b14a9ac727c679ab5b52c205f43bea50b98b336515c5ea34e1e"
+    },
+    {
+      "file": "backend/tests/requirements-test.txt",
+      "sha256": "d62c46a9db17146d216ea50f5948cd18f94a750818c68d466a35ce88b86ceba3"
+    },
+    {
+      "file": "backend/tests/test_encoding_interface.py",
+      "sha256": "74fd380f768f30edc2e6f61400009a7283dc9aed5809e03990e2a90b6c9f45c1"
+    },
+    {
+      "file": "backend/tests/test_encoding_interface_contract.py",
+      "sha256": "1966e660d04d6f3fb7b3a5b23ad7aa7cfbb37733a5ce2bc9cb612dd90cee6bd4"
+    },
+    {
+      "file": "backend/middleware/__init__.py",
+      "sha256": "bac9d5447a9f196e7a6d6245a9a217cf8f69496f75bb272205fc0eec0342a489"
+    },
+    {
+      "file": "backend/middleware/tenant.py",
+      "sha256": "6be1c4021caf3140b8b8517a569b5a34e3bd3ba60feb8f99a148ada6997bf4f4"
+    },
+    {
+      "file": "backend/middleware/audit_logging.py",
+      "sha256": "a067606df1ff33fde120c006ad2e47a51beb8b68e32f11859c5b80e88894f415"
+    },
+    {
+      "file": "backend/scripts/generate_state_diagram.py",
+      "sha256": "c496b8d575ee19b077ea90bd9663077f6fd6f19ca79d8fdfdcc2f428e48cddba"
+    },
+    {
+      "file": "backend/scripts/download_models.py",
+      "sha256": "74650b6d3456340b53cf9e25bd38abe142f162896e32e63d20447b16bdd4ffca"
+    },
+    {
+      "file": "backend/models/requests.py",
+      "sha256": "585b2025b75e0ab2d938d7e739caac5e58dc4ce7256e0c3fe407cb7562a9fafb"
+    },
+    {
+      "file": "backend/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/models/theme.py",
+      "sha256": "71f3521c88a0a005783f8d4992ee926b5a241d24615078c5a65d570551779026"
+    },
+    {
+      "file": "backend/models/user.py",
+      "sha256": "416bebc6e62bf28429797854006057fac6c7af821b9bc05b03023946ae4505e1"
+    },
+    {
+      "file": "backend/models/worker_log.py",
+      "sha256": "4038297516ab9b4d0dd53745a0684a2716633fd1a688c8eb4c96fa9acc3ba470"
+    },
+    {
+      "file": "backend/models/referral.py",
+      "sha256": "25c6490f5e22d4dc2ac18e33cbc36ecae4a446d5c783488f9f89fabd487f95e1"
+    },
+    {
+      "file": "backend/models/job.py",
+      "sha256": "823d778f7904cbf389b4970789efe90291954e854eccd91074e8ca7b9ebfb15d"
+    },
+    {
+      "file": "backend/models/tenant.py",
+      "sha256": "6a5248f73dda3fafd3631389b1684d1a5ad5140fababa68fdcfec1ce07b31f31"
+    },
+    {
+      "file": "backend/models/review_session.py",
+      "sha256": "d725a6f4336e8da9ca2f74267aa29be0122d1c72b8ed2162106e28859df34c37"
+    },
+    {
+      "file": "backend/models/audio_edit_session.py",
+      "sha256": "2df95a47669328a68569b686c98603d34806b28c7aee6d90083826e283592313"
+    },
+    {
+      "file": "backend/workers/__init__.py",
+      "sha256": "12cc29d49bdbebef7bafbcd47bb1545d27b1b0266f821474f2ac31d4bff8dbdf"
+    },
+    {
+      "file": "backend/workers/registry.py",
+      "sha256": "d33ae7d4952e090e8ecea6ea379bacd324c7eec3fd46014276d606af6036567c"
+    },
+    {
+      "file": "backend/workers/worker_logging.py",
+      "sha256": "4c0e7aa522967a412b1e0bfaeb2f449b48cd270e6598240389d785a3308d34b8"
+    },
+    {
+      "file": "backend/workers/stale_review_processor.py",
+      "sha256": "0bfd97f1f7167f95ad800099206606eea3f0e70bf4fade9e3b070eb256596e5e"
+    },
+    {
+      "file": "backend/workers/audio_download_worker.py",
+      "sha256": "e0aeb7144fb5a26cc405a8c46862f36d95495bee7b7bbda943b70c475029ffaf"
+    },
+    {
+      "file": "backend/workers/screens_worker.py",
+      "sha256": "97c86e792b3c6c659e6dd31692e3298fceefce6817c5ad3f8477b79eee7c92d4"
+    },
+    {
+      "file": "backend/workers/youtube_queue_processor.py",
+      "sha256": "6487f4c8e07b0e4480ec6814ae8fd6111c358125d0418757d1c33b63d926143d"
+    },
+    {
+      "file": "backend/workers/lyrics_worker.py",
+      "sha256": "0935cc230b0e3ee6b2f7268dfe75ccd2b19b892639e2f06f27dff0876a3fb134"
+    },
+    {
+      "file": "backend/workers/video_worker.py",
+      "sha256": "dab3031262324021481421d409fd669aa5b722213dc057eca953880ef0fabb9d"
+    },
+    {
+      "file": "backend/workers/audio_worker.py",
+      "sha256": "2bbc3fe7e25c118f16476e53f3268ca89649c30c6854c71c7d658134279b4718"
+    },
+    {
+      "file": "backend/workers/render_video_worker.py",
+      "sha256": "3e466f5e0b3d70d84c82a02d785fc857034e27db4f8f501847c0624fbae347a0"
+    },
+    {
+      "file": "backend/workers/README.md",
+      "sha256": "2587cbca7806933c65d66469929a48641de8bbd191dec45599903120075444f6"
+    },
+    {
+      "file": "backend/workers/style_helper.py",
+      "sha256": "3037743d6ceddf4eafae8510bdfc737f37c734b1bb1170f8efc9d1fcb065aed7"
+    },
+    {
+      "file": "backend/workers/video_worker_orchestrator.py",
+      "sha256": "6219d6024f11b2dae408f62f4644401c844d2c655c81ea2796030af6f14fabc0"
+    },
+    {
+      "file": "backend/api/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/api/dependencies.py",
+      "sha256": "675b4e44d2b146805fcc1f475f88547f6a245a628e6804bae1adbaf68aa61049"
+    },
+    {
+      "file": "backend/eval/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/translations/tl.json",
+      "sha256": "4e74a5b5bd7a838f0ea7e40a5400d090199075ba6a5dd37f1ba2d5327213ab44"
+    },
+    {
+      "file": "backend/translations/pl.json",
+      "sha256": "43827c4efc49fd66d872d1f0ebc2db9f4dd7cc169278151f9cb85410814776b5"
+    },
+    {
+      "file": "backend/translations/vi.json",
+      "sha256": "400f9908734260682132889ddd554e49f7a4a1f0b8a8f90136da717ca4aa511e"
+    },
+    {
+      "file": "backend/translations/sk.json",
+      "sha256": "d1bc7f8f65b208c1752834dc801f590fa7d72911dc00cb2220d1788fd00a34ea"
+    },
+    {
+      "file": "backend/translations/fi.json",
+      "sha256": "7a13d0c818317e5d4a568ff27d57fbdcf744c3c036fab9b307ef37adc94a5de6"
+    },
+    {
+      "file": "backend/translations/nb.json",
+      "sha256": "98ecfb7dabc5b513ba0a02f8c9db76bfa11b403ed889ecda34b00528670c0103"
+    },
+    {
+      "file": "backend/translations/es.json",
+      "sha256": "c38a653b2e8acd22cee2fa6e0052f163a2e70a3f50f23e1105698fdce81cfd18"
+    },
+    {
+      "file": "backend/translations/tr.json",
+      "sha256": "5823dcba5f4eb7238cb01b20c0049d077653b1c6eb73796d9ae606a1662c89d2"
+    },
+    {
+      "file": "backend/translations/sv.json",
+      "sha256": "e7d31fe6d3df8556aaef59f5f1c696964e4e6322a949bf0b0e5a177ad25fd8ce"
+    },
+    {
+      "file": "backend/translations/zh.json",
+      "sha256": "442fc19c71ca19f8dc3ff48985dfe8f332c6a12ab074654fdfad270a90925364"
+    },
+    {
+      "file": "backend/translations/en.json",
+      "sha256": "422db89789d01323ed31b4f7303a18c9ccbb64926477c359fb32e1887e6c74ad"
+    },
+    {
+      "file": "backend/translations/ja.json",
+      "sha256": "5ac03785029a4b6fcc790b828013487cbb7efe8aa08a113646966fb7e1f1d84b"
+    },
+    {
+      "file": "backend/translations/ms.json",
+      "sha256": "97501b3cdcbb616986f6f24e3098c078ada71ac5a0d42e7794a3b3514adbcb94"
+    },
+    {
+      "file": "backend/translations/hu.json",
+      "sha256": "dd70a72506bdd412a0652d66b263dbf3a81f05cc185166188b65e6b19631198d"
+    },
+    {
+      "file": "backend/translations/nl.json",
+      "sha256": "9eaa59876d61ccc43b6a683bbf32ec543a08fcc8facee8c25dcc9df4c105a129"
+    },
+    {
+      "file": "backend/translations/th.json",
+      "sha256": "8bd78ed04ffda54c07166a968182adf81e45497a52b85f42aaf71b2332eac585"
+    },
+    {
+      "file": "backend/translations/fr.json",
+      "sha256": "93831f9f2781caabae11a65c4c7e3f0f6bcfd605231c33925d605db5355a6426"
+    },
+    {
+      "file": "backend/translations/el.json",
+      "sha256": "162b880503ab12db82ec83b3a7be30e4b656572ef35306096d5bf4dcd27a2d35"
+    },
+    {
+      "file": "backend/translations/.en-snapshot.json",
+      "sha256": "422db89789d01323ed31b4f7303a18c9ccbb64926477c359fb32e1887e6c74ad"
+    },
+    {
+      "file": "backend/translations/de.json",
+      "sha256": "3b8f9639016213d17f36b62ecdd818a81f639510011de2f74ce6b4e1c4584577"
+    },
+    {
+      "file": "backend/translations/ar.json",
+      "sha256": "1934f5fdb01ac1b8fea5c45524fe374af8fffbc46d1d5cc39d02bd27326f2502"
+    },
+    {
+      "file": "backend/translations/id.json",
+      "sha256": "02b3bb6eddf8636e24a8b5f1d39230af315c295ac7ba505bc093402eec8b0ccc"
+    },
+    {
+      "file": "backend/translations/he.json",
+      "sha256": "2f5f028f415c94362326690bd17ab8ba2be61a0306295814d70831a472b5025c"
+    },
+    {
+      "file": "backend/translations/uk.json",
+      "sha256": "b8200f0a05b55c34930518843f8460283d39dfda14b4e5137904b2370a024cfa"
+    },
+    {
+      "file": "backend/translations/hr.json",
+      "sha256": "51fc5f3ed2b55219616c7c4b2b5780dde18a974660cdd5bfea8de1e0e8d89e45"
+    },
+    {
+      "file": "backend/translations/ca.json",
+      "sha256": "6b5bb36a203fd4bc16822f206f86a151976d7f70d2920f5326146a66a01706cc"
+    },
+    {
+      "file": "backend/translations/hi.json",
+      "sha256": "11e9133d575906fa38dcbde18174dd9ca5e44025afa95ae78578ca82486cc7b2"
+    },
+    {
+      "file": "backend/translations/ro.json",
+      "sha256": "343725f52404ad90267e9aa33481d5fba8422543d44a5d5cc3590cdfb6b257da"
+    },
+    {
+      "file": "backend/translations/da.json",
+      "sha256": "f2436592d4e31315b338d9b752871aa18600c20c0862c9814252eaf73289b0ee"
+    },
+    {
+      "file": "backend/translations/pt.json",
+      "sha256": "0b4bebd4567bc63ce955fc01a076f1ecd841d697c12337d31bbea40be9e96ea5"
+    },
+    {
+      "file": "backend/translations/cs.json",
+      "sha256": "3ecd991ceb492bc0568cbdf51acbfcecd9c8a4108225ec660b54c51fc3c9f9cb"
+    },
+    {
+      "file": "backend/translations/ru.json",
+      "sha256": "2b462de79846cc5ac5f3587e2ca4374091255d93fc0f793f7b9f41357d26378a"
+    },
+    {
+      "file": "backend/translations/ko.json",
+      "sha256": "29f9f6b3c123f78823417eb68f1dbc0f8b87de786255da8790beccefd6ec94e3"
+    },
+    {
+      "file": "backend/translations/it.json",
+      "sha256": "1dae948ce7f4aa2390b05f547d53a6598596ff0b06097cc0f8997bc796a61811"
+    },
+    {
+      "file": "backend/services/gce_encoding/__init__.py",
+      "sha256": "7761facccdb4ecd49ce5a7e77e091dde4c0e5d4bb68050588f10524bbb6f5ffb"
+    },
+    {
+      "file": "backend/services/gce_encoding/requirements.txt",
+      "sha256": "119fdf356063b1920d71e9d4d68fe1bfbcfa4dafdf2209cedc44384e615564be"
+    },
+    {
+      "file": "backend/services/gce_encoding/persistence.py",
+      "sha256": "9fbea701fbb7e9a130282d17312d2f3c1e2c00ad45645f85f80f68edc8c6eeac"
+    },
+    {
+      "file": "backend/services/gce_encoding/README.md",
+      "sha256": "7eb4c5ae9efeba0140bd477f2bd120138b9df17bb841fd55ec1362ad09faa899"
+    },
+    {
+      "file": "backend/services/gce_encoding/main.py",
+      "sha256": "914a45e14970a9b482a8f2e7b480f0aef0aeb19d33804bf51fb378dea53f4f06"
+    },
+    {
+      "file": "backend/services/custom_lyrics/result.py",
+      "sha256": "c26648353f787d285519df1888810731ffeba03dca48d462c1ba2c688d6a0f94"
+    },
+    {
+      "file": "backend/services/custom_lyrics/__init__.py",
+      "sha256": "9bf3d5f5b29be338f3a04a754678cb3b560de27369f701c6ef2f19d57b4ff0ad"
+    },
+    {
+      "file": "backend/services/custom_lyrics/service.py",
+      "sha256": "b440ba24f605493ab2e0dac7496ba4dca428fd5291cb0fe44ca5ff5f7263f9dc"
+    },
+    {
+      "file": "backend/services/custom_lyrics/validator.py",
+      "sha256": "d90af4abd54ee5f7cb0306f0bc882fbee4807f1e0b5985e2216dd79b0b8d9a4e"
+    },
+    {
+      "file": "backend/services/custom_lyrics/settings.py",
+      "sha256": "247631693d446ad56563db73cad9b45fbcd091544bd4ae56abdfd122049e0f42"
+    },
+    {
+      "file": "backend/services/custom_lyrics/timing.py",
+      "sha256": "27fce01acdcaa6cf30c236d783ed54e9a97c40bd1690b81f4c2b5d45c12280f0"
+    },
+    {
+      "file": "backend/services/custom_lyrics/prompts.py",
+      "sha256": "2a06523eac90cad7739f01a86be83ecce0518ffd7f509fd1dfcbb7b4e21a4be5"
+    },
+    {
+      "file": "backend/services/error_monitor/frontend_ingestion.py",
+      "sha256": "452c0d1581e8f3368ceb05ac679416e8651afec194b73823560f19b5cd4964e4"
+    },
+    {
+      "file": "backend/services/error_monitor/__init__.py",
+      "sha256": "ae0679e75ccd51801ff9282769640fa9c0e675c61adb0a17d57e0d7b2ebb1fd7"
+    },
+    {
+      "file": "backend/services/error_monitor/discord.py",
+      "sha256": "a7a27d704d1036258ca4fa4322403832e6dbb5ba84a2e3f6fbcf31d2f804b66d"
+    },
+    {
+      "file": "backend/services/error_monitor/config.py",
+      "sha256": "596a03234dbed84a02ce058e3f438c9423784181d573b3aa82472a74b37502a5"
+    },
+    {
+      "file": "backend/services/error_monitor/monitor.py",
+      "sha256": "11b36618ec1a2d81ad7b27b85bdbaff0424c99baa7e7266a1fead07c5c94939a"
+    },
+    {
+      "file": "backend/services/error_monitor/known_issues.py",
+      "sha256": "f6bdcb6937d993d27dbc69e942400f199d0a1574bcc48c6841fc1fa87266c28d"
+    },
+    {
+      "file": "backend/services/error_monitor/normalizer.py",
+      "sha256": "90d40a9a63c6131a9aa41ea42b35e5f9d618ba32d9b53b5d770efcc0134ab3d4"
+    },
+    {
+      "file": "backend/services/error_monitor/firestore_adapter.py",
+      "sha256": "6be2a486cbd51e9eed752fbcfcd9ceee580aabef4902dc912d81ec60982e36b5"
+    },
+    {
+      "file": "backend/services/error_monitor/llm_analysis.py",
+      "sha256": "5ff2709616af5baa9ca29911fcefd2626b470f34ead2d441bd4eae2065f9b351"
+    },
+    {
+      "file": "backend/services/auto_correct/__init__.py",
+      "sha256": "492fe586f8b48f9e1defb96b17af4208bce5aa409fc53e61b7a8684df155705e"
+    },
+    {
+      "file": "backend/services/auto_correct/service.py",
+      "sha256": "5127324c6d3091847940263d9e4b55c577871ab766efd2988fa800a3c55d2e4a"
+    },
+    {
+      "file": "backend/services/auto_correct/settings.py",
+      "sha256": "d0a2fa41644ffbdc1152081f1935b4782ddb9cfec667dbf20cec05554671bb80"
+    },
+    {
+      "file": "backend/services/auto_correct/prompts.py",
+      "sha256": "6c2315f8fce0e0989e33e37182a1ccea0c1d8b02f3cb385e9864c0d2990a79ef"
+    },
+    {
+      "file": "backend/tests/emulator/test_worker_logs_subcollection.py",
+      "sha256": "c21c145d6ffe7c5fa7429d99efdd4f3718b49e7be54702e8f3b41a705fb23142"
+    },
+    {
+      "file": "backend/tests/emulator/test_e2e_cli_backend.py",
+      "sha256": "053ad60efe2c45378e961799f9de11dfbb59b2f2763217452db0dbf6d8db174f"
+    },
+    {
+      "file": "backend/tests/emulator/test_made_for_you_integration.py",
+      "sha256": "118599ad8ad0768624e046fc1b833b0b2ceae677005aa7982ee1bc6b7d4402a7"
+    },
+    {
+      "file": "backend/tests/emulator/__init__.py",
+      "sha256": "c8e18f5397b424f358c94a72faed778d6e2011f590b377422717e29dca6d6826"
+    },
+    {
+      "file": "backend/tests/emulator/test_emulator_integration.py",
+      "sha256": "a66fc9ce00366e68dc9c798603e9997c9854018c06c75d23bf8f00d9d7ae8d1b"
+    },
+    {
+      "file": "backend/tests/emulator/test_countdown_pipeline_integration.py",
+      "sha256": "9d1e3cd5fc5c48d6fb6921b5bfa7fba88c1d9d9142dd2e05b12db0da25434e1c"
+    },
+    {
+      "file": "backend/tests/emulator/test_admin_reset_integration.py",
+      "sha256": "2a2b12e934c212bfd123536961669830ce08e049ad57fecaa3fcfb1bb7b7abcf"
+    },
+    {
+      "file": "backend/tests/emulator/test_countdown_state_persistence.py",
+      "sha256": "b3049f05760a8b7e573703c9e6327115730c115007bae57eb86110f784345a55"
+    },
+    {
+      "file": "backend/tests/emulator/test_style_loading_direct.py",
+      "sha256": "d2a82af26a8e21b1bec9061d123d82a2720ea3b80da53fbc5d7e253e459e8bf7"
+    },
+    {
+      "file": "backend/tests/emulator/conftest.py",
+      "sha256": "557868277359837ba22f3480b2eb2142da33152ecbb7a9668e4ef29be93a57ca"
+    },
+    {
+      "file": "backend/tests/emulator/test_made_for_you_youtube_integration.py",
+      "sha256": "3df1bd2d244bd7954f48b60bc11519a4994454d69b35eb6adfbf21246c20ed22"
+    },
+    {
+      "file": "backend/tests/emulator/test_worker_logs_direct.py",
+      "sha256": "f7a11e692c5e35006d0e267d932d7e08613a2efe9957774aba81778a71f13bc0"
+    },
+    {
+      "file": "backend/tests/emulator/test_admin_reset_real_job_fixture.py",
+      "sha256": "4d23b8670b297284b577ee5c1a5c618cf01905383db2c73eefd14805e3d082bb"
+    },
+    {
+      "file": "backend/tests/services/test_duration_reconciliation.py",
+      "sha256": "c296648513c6a8095b45d2b50bc6ffa0c6adfd89a17f9f87f1abb1502958cabb"
+    },
+    {
+      "file": "backend/tests/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/tests/services/test_user_service_credits.py",
+      "sha256": "cb47fede45d00308ed6cac686f2a3c02a26b4f42d2ce9b3fd30af272d7e1b59f"
+    },
+    {
+      "file": "backend/tests/services/test_pricing.py",
+      "sha256": "f8a0a50547cf6744a88d6d31dee80ff3b5b2772de6234b47c3ff16047506a415"
+    },
+    {
+      "file": "backend/tests/services/test_timing_sanitizer.py",
+      "sha256": "058817aaba6c147cba84bfb092c6e5443f2fde7a612ab60acf8805093200e80e"
+    },
+    {
+      "file": "backend/tests/services/test_job_state_transitions.py",
+      "sha256": "8d03d518def74c14ae74960de806c34d72d5eb14bb25121ee0f1e1f7971a93be"
+    },
+    {
+      "file": "backend/tests/services/test_structured_logging.py",
+      "sha256": "8267fe5c909898357e2f79e371410854789b2fa90b508b61ac38b39d3e031694"
+    },
+    {
+      "file": "backend/tests/integration/test_duration_pricing_flow.py",
+      "sha256": "8c02d13303bebd728bca689ef9f14752b6149ece02db46b708b1746c7a29d690"
+    },
+    {
+      "file": "backend/tests/integration/test_youtube_flow.py",
+      "sha256": "6c31c4e8f178ebdd2a9bd9ba49700c4e9f86b330092719ecc7dfdc3dd8fe18df"
+    },
+    {
+      "file": "backend/tests/integration/test_state_machine_flow.py",
+      "sha256": "ba2e6a1d4968cb600e3bd7e016b48027d037f78e3c6c8fc7f3bbf90d7b132a8e"
+    },
+    {
+      "file": "backend/tests/e2e/__init__.py",
+      "sha256": "c46964fb5db1a601d7a46fc550349cef873c14737be38456e442c808997e1426"
+    },
+    {
+      "file": "backend/tests/e2e/test_countdown_audio_sync.py",
+      "sha256": "c43af3522aa3c7cc40ba2834bbce9a2342c12880354295c214074972ce069c4a"
+    },
+    {
+      "file": "backend/tests/api/test_internal_idle_reminder.py",
+      "sha256": "0c07d0ad9758d1f72c14ed96cc0c11a37fad4c7f5648c0edff9e38c4809628bd"
+    },
+    {
+      "file": "backend/tests/api/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/tests/api/test_client_errors.py",
+      "sha256": "24a413efd72416253435fc14c551611b69270c3a4f73cf945f1e50d20a933768"
+    },
+    {
+      "file": "backend/tests/api/test_url_create_pricing.py",
+      "sha256": "f1ebb5ef470a3dcc485f8908330d02052cd17b244c62515b508da1a96e7a6f0b"
+    },
+    {
+      "file": "backend/tests/api/test_upload_preflight.py",
+      "sha256": "115ae7480d36dcceadf5afb19553976b963fb8c6f3d7837cf4e801ff1e12d762"
+    },
+    {
+      "file": "backend/tests/api/test_audio_search_select_pricing.py",
+      "sha256": "d4f824df4e1ab538549809635ab36ea4cb8d18b94f2ec9dec593c5662c0906c5"
+    },
+    {
+      "file": "backend/tests/api/test_review_custom_lyrics.py",
+      "sha256": "6cf4771bc4369a8f6239331e9bbade8784eb28dc382e185a072ef64d920e49d1"
+    },
+    {
+      "file": "backend/tests/api/test_jobs_corrections.py",
+      "sha256": "9391226109c00ec3653f467bf612741aab83aba1403e6fda9329a03fd7ced322"
+    },
+    {
+      "file": "backend/tests/api/test_review_auto_correct.py",
+      "sha256": "af60dc74a7b17904e05a6ca9fdb2766a1520cb2468ede6bd263ff5a51c2d4f42"
+    },
+    {
+      "file": "backend/tests/api/test_estimate_duration.py",
+      "sha256": "faf44bfe39ef3c625227514bb08701a75baae260e7b664450014c244506f7b8a"
+    },
+    {
+      "file": "backend/tests/api/test_confirm_duration.py",
+      "sha256": "7b01c1331a8186000c08c6f211c7d91fcffd242eca5369c900629bc0fd8b91d8"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_service.py",
+      "sha256": "d90035be1747c9225c979c5bf20bb695fe8631e52986e109db574b05a96bd402"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_syllable_counter.py",
+      "sha256": "d3df1d25f0774860c2a25b72556aa1266c2a6c79acfcc71e09cc1ab5e3c74d24"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_validator.py",
+      "sha256": "6798501b830d7993d3aa78040ca2a3f72d5a5f136611591a0abb2a5e170bd871"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_timing.py",
+      "sha256": "eacbc2a3bb4cf120cedd7f73c09d1cc98082ad3c42da03c7bf655b5a957a1369"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_prompts.py",
+      "sha256": "cc5bc2e8e5f2407e75679d04161ba0769a840cad290e843fb8f27e172c8c7dcf"
+    },
+    {
+      "file": "backend/tests/services/custom_lyrics/test_settings.py",
+      "sha256": "2f36ae58057491c13ecf4746e95fc66aadf677feee6e36d8256799893aa5755d"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/test_service.py",
+      "sha256": "57fcdba6f7728595928254d875e7ee4e69bafad64a7ae89d63c2009c080dfc59"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/test_multi_model.py",
+      "sha256": "95af122975f9a7573498b01a46ec7962ad295777f18a42d2dfe0c2cd840cd4b3"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/test_cache.py",
+      "sha256": "e794a089a31ebce0876b8eee64876058c979df653ac4204c2ef4a222e9d4099b"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/test_prompts.py",
+      "sha256": "c721f11a515f44a8db17e9b5050d6e5f397eecf035edaad883311341dda48a8b"
+    },
+    {
+      "file": "backend/tests/services/auto_correct/test_settings.py",
+      "sha256": "d441840305bf1d7bfb014907008151470c132a7dff195940de5338d061ade2ed"
+    },
+    {
+      "file": "backend/api/routes/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/api/routes/client_errors.py",
+      "sha256": "c54eb5369fefbf198d41ed29358f9e24adc852c09422a08d03341de069f70865"
+    },
+    {
+      "file": "backend/api/routes/referrals.py",
+      "sha256": "f0d8d208e9a59c88c4238c7f7e5986bc3f2d2a2cd0d40330be57ea27067cd4f4"
+    },
+    {
+      "file": "backend/api/routes/themes.py",
+      "sha256": "90cc8439084fb670e13771300a9a0f4b295124e8b67e62c6a0d12e29abcc3ab2"
+    },
+    {
+      "file": "backend/api/routes/audio_search.py",
+      "sha256": "c6b103740e825f380f0ed4c38b394a2bacc05f76e22b8bd8870cec097be67788"
+    },
+    {
+      "file": "backend/api/routes/push.py",
+      "sha256": "ebf712302b588adbdeddc47b8a536bec82ce285aaabbbdc217a4b319e7bfa5d9"
+    },
+    {
+      "file": "backend/api/routes/internal.py",
+      "sha256": "bbfeca79e57a3554f6d6c39b780e59b92c79c36a1dbda4ef3c9497d7b702fa24"
+    },
+    {
+      "file": "backend/api/routes/auth.py",
+      "sha256": "f0d0664833d1444d56261d74d9c850377ae2f5d9014ad37011c1ddc73214739c"
+    },
+    {
+      "file": "backend/api/routes/review.py",
+      "sha256": "4c9ff2817e12012db278c0cbd8aad81cff6779d4e7e3c96f4423db5aa0901764"
+    },
+    {
+      "file": "backend/api/routes/catalog.py",
+      "sha256": "b90e1305c2821fcd9b98a7af733c37d7a11da88cabdc3b851fe25fd6ee441ac8"
+    },
+    {
+      "file": "backend/api/routes/health.py",
+      "sha256": "28973b92e95b0dae864e80a885738b3adcb5173fcaa0b4a1790a0f4544a01836"
+    },
+    {
+      "file": "backend/api/routes/rate_limits.py",
+      "sha256": "a8bb9575c9b23deec79da6407202b651d4b5d44282b35ceb99c67904e8afb2c4"
+    },
+    {
+      "file": "backend/api/routes/tenant.py",
+      "sha256": "c65ba5d98ab0ca69b64ef650ceda0ea1394d703c4ca0faa98d4ab797a3292b6a"
+    },
+    {
+      "file": "backend/api/routes/users.py",
+      "sha256": "33d0fdad11f7e093f41fe3c7ab240bbd00e25183498c91489583a5e5be29ad18"
+    },
+    {
+      "file": "backend/api/routes/jobs.py",
+      "sha256": "d8af2d97453ee377cd5a8e5199335081078b10b966da9a2dc8ba0b5d2f76b155"
+    },
+    {
+      "file": "backend/api/routes/file_upload.py",
+      "sha256": "c339a7a469e8d98debc5833d75357119dc459e96c215011e88a978d2031a8444"
+    },
+    {
+      "file": "backend/api/routes/encoding_worker.py",
+      "sha256": "4cca7ac9914d3870450736f881b3b87e04d811e992e43374b69bb473c649903d"
+    },
+    {
+      "file": "backend/api/routes/admin.py",
+      "sha256": "bfeee6c311968b845b6f3c00154f7ea920a384885785417453b68ed8d49cc454"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/scorer.py",
+      "sha256": "44716c4c8576d095d0b23da983e86f81e6e15b3c344db9a57d92387d50fa71ef"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/cache.py",
+      "sha256": "43d4309af011773bdca845e4694a03488004b2e0b75c9c87367a31416c9cf2e0"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/_bootstrap_year5.py",
+      "sha256": "0db05e6c803c7880c979b6932fa61c01712a5ff88b102d52e21fda46cbacf0cc"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/runner.py",
+      "sha256": "2b92515238994b55eb2c2bf514b38466d1980339c6482a89140f3df218c85a8e"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/report.py",
+      "sha256": "742d8605c16006da12c815901e2726d336b740ed21ca4f2147aa7eeed08e1b7e"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/run.py",
+      "sha256": "c2f1a2813c14d08c7e5a28d79fbe210355d47c329aafa64cd3dd201373ae931b"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/tests/test_cache.py",
+      "sha256": "79acfd9bdd23a09df4decb37ee9d534f099de432972191c0558f247590c574b2"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/tests/test_scorer.py",
+      "sha256": "c1bbea0eafb38dc75931252aa34c23acbbbc29ab46ed9c2eca2e5efa2db1221f"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/cache/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/results/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/jolly-good-fellow-name-replace/metadata.json",
+      "sha256": "a18a59fe6b5905db107b245d217bf06eb9ccdb076827af8513a50be8ac6f6290"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/jolly-good-fellow-name-replace/original_lyrics.txt",
+      "sha256": "11b8e63ed48e625a508a1d9c87d050f1d6b1c3ffbef7fd3c773801087b72b70c"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/jolly-good-fellow-name-replace/client_input.txt",
+      "sha256": "d743792c576edcee926c66dec6afd133e4fc5d058317b0bdc7ce1f8af789ee0f"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/jolly-good-fellow-name-replace/original_segments.json",
+      "sha256": "9b2c246ae63c4c44d1c415087fa40c928acad76da66aba672223923f58e42850"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/year-5-stars-shake-it-off/metadata.json",
+      "sha256": "550418653d1ece4de0fd64a0efe27a2fd5268c6a0684d1881ff666d14118f191"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/year-5-stars-shake-it-off/original_lyrics.txt",
+      "sha256": "368ad01be996e6a8298dd3fa77d065c03cb216fe882d513d1eaff08c043fb981"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/year-5-stars-shake-it-off/client_input.txt",
+      "sha256": "3411dce95915b358e460bf51be74da7f7d8f4f0d34d846de0edfc88c79d86c22"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/year-5-stars-shake-it-off/original_segments.json",
+      "sha256": "1fe4211744c56f8544547ffd3ae5f91d661d3a4764ac6ce60f1e590cc2cd6574"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/row-row-line-surplus/metadata.json",
+      "sha256": "ba40e7864bab61f24a0c7ab91af33aeaa54359a3695aa160725e0bf80130cf1e"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/row-row-line-surplus/original_lyrics.txt",
+      "sha256": "80d69d35c3da4a9b6be90188c480089b27c9f869b7ed69ea4ff909d615e60dab"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/row-row-line-surplus/client_input.txt",
+      "sha256": "a3502eaed45a4d7253eae60245e4f18eff4eee05a76197cd0e056fb7cc22e70f"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/row-row-line-surplus/original_segments.json",
+      "sha256": "bb89e6c6b3822827ef3cffffaa7793dbfe53d0a5fcada45debb82b888c86e5d2"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/twinkle-name-swap/metadata.json",
+      "sha256": "c352497a99a6f526f28a40ac7678c7b9f1fa771dc811aeca3d2f95d2c1ff2d9e"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/twinkle-name-swap/original_lyrics.txt",
+      "sha256": "f6f829db963ab9030a47023dcabceb6cd3fa6bf833ff7f57297751aaa13ad4c2"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/twinkle-name-swap/client_input.txt",
+      "sha256": "4d4af9643de0061fe06dbf2f0a40aa0f1915fe99242877307afcd7cf8d15f56a"
+    },
+    {
+      "file": "backend/eval/custom_lyrics/fixtures/twinkle-name-swap/original_segments.json",
+      "sha256": "85fed0ca062e3ab27fad09ec6c569fa60bf162b79282a2e2ee7a8748e9156f31"
+    },
+    {
+      "file": "backend/templates/printables/website-referral-flyer-dark.html",
+      "sha256": "d83090d01457ae2a7352ff9b7d595b7725e1490e3b21bb156c5cd2346f559d50"
+    },
+    {
+      "file": "backend/templates/printables/website-referral-flyer.html",
+      "sha256": "99afe0d1250a1e7d0e426f3dcba280dfed96cda6a5e98ebeadd1cc94d8c80f4f"
+    }
+  ]
+}
